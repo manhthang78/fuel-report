@@ -1237,10 +1237,13 @@
     let headHtml = `<tr><th class="fr-sc1">STT</th><th class="fr-sc2">Phương tiện</th><th class="fr-sc3">${col3Label}</th><th class="fr-sc4">Tổng ngày</th>`;
 
     const customHeaders = Array.isArray(FR_DATA.dayHeaders) ? FR_DATA.dayHeaders : [];
+    const customWeekends = Array.isArray(FR_DATA.dayWeekends) ? FR_DATA.dayWeekends : [];
     for (let d = 1; d <= FR_DATA.daysInMonth; d++) {
       const label = customHeaders[d - 1] || d;
-      const isWeekend = !FR_DATA.isCustomCycle &&
-        [0, 6].includes(new Date(FR_DATA.year, FR_DATA.monthNum - 1, d).getDay());
+      // Ưu tiên tô đỏ Thứ 7/CN theo đúng màu đọc trực tiếp từ Google Sheet (khớp cả chu kỳ 26->25)
+      const isWeekend = customWeekends.length >= d
+        ? Boolean(customWeekends[d - 1])
+        : (!FR_DATA.isCustomCycle && [0, 6].includes(new Date(FR_DATA.year, FR_DATA.monthNum - 1, d).getDay()));
       const style = isWeekend ? ' style="background:#fee2e2 !important; color:#dc2626 !important;"' : '';
       headHtml += `<th${style}>${label}</th>`;
     }
@@ -1317,7 +1320,7 @@
       html || '<tr><td colspan="6" style="text-align:center; padding:16px; color:#15803d; font-weight:600;">✅ Toàn bộ số liệu khớp hoàn toàn giữa iGas và IFS!</td></tr>';
   }
 
-  // ===== TAB 2.3: BIỂU ĐỒ TỔNG HỢP (DASHBOARD NĂM) =====
+  // ===== TAB 2.2: BIỂU ĐỒ TỔNG HỢP (DASHBOARD NĂM + SO SÁNH CÙNG KỲ) =====
   async function loadFuelDashboardData(forceReload) {
     const statusEl = document.getElementById("fdStatus");
     const year = Number(document.getElementById("frSelYear")?.value) || 2026;
@@ -1334,7 +1337,9 @@
       FD_DATA = json;
       initFdFilters();
       renderFuelDashboard();
-      statusEl.textContent = `Năm ${year} (${json.vehicles.length} phương tiện)`;
+      statusEl.textContent = json.prevYear
+        ? `Năm ${year} vs ${json.prevYear} (${json.vehicles.length} phương tiện)`
+        : `Năm ${year} (${json.vehicles.length} phương tiện)`;
     } catch (err) {
       statusEl.textContent = "❌ Lỗi: " + err.message;
     }
@@ -1374,7 +1379,10 @@
     const vVal = document.getElementById("fdSelVehicle").value;
     const mIdx = (mVal === "ALL") ? -1 : parseInt(mVal, 10);
 
-    document.getElementById("fdMonthlyTitle").textContent = "Fuel consumption in " + FD_DATA.year;
+    const hasPrev = Boolean(FD_DATA.prevYear && Array.isArray(FD_DATA.prevVehicles));
+    document.getElementById("fdMonthlyTitle").textContent = hasPrev
+      ? `Fuel consumption in ${FD_DATA.year} vs ${FD_DATA.prevYear}`
+      : `Fuel consumption in ${FD_DATA.year}`;
 
     const groupMonthly = {};
     FD_DATA.groupOrder.forEach(g => { groupMonthly[g] = new Array(12).fill(0); });
@@ -1382,7 +1390,7 @@
     const monthlyTotals = new Array(12).fill(0);
     const pieTotals = {};
     FD_DATA.groupOrder.forEach(g => { pieTotals[g] = 0; });
-    const vehBars = [];
+    const vehMap = {};
 
     FD_DATA.vehicles.forEach(v => {
       if (groupMonthly[v.group]) {
@@ -1400,10 +1408,39 @@
       }
       if (matchG && matchV) {
         const val = (mIdx >= 0 ? v.months[mIdx] : v.total);
-        if (val > 0 || vVal !== "ALL") vehBars.push({ name: v.name, val });
+        if (val > 0 || vVal !== "ALL") {
+          if (!vehMap[v.name]) vehMap[v.name] = { name: v.name, cur: 0, prev: 0 };
+          vehMap[v.name].cur += val;
+        }
       }
     });
 
+    // Tính dữ liệu cùng kỳ năm trước (nếu có)
+    const prevMonthlyTotals = new Array(12).fill(0);
+    const prevColSums = new Array(12).fill(0);
+    let prevGrandTotal = 0;
+
+    if (hasPrev) {
+      FD_DATA.prevVehicles.forEach(v => {
+        for (let m = 0; m < 12; m++) prevColSums[m] += v.months[m];
+        prevGrandTotal += v.total;
+
+        const matchG = (gVal === "ALL" || v.group === gVal);
+        const matchV = (vVal === "ALL" || v.name === vVal);
+
+        if (matchG && matchV) {
+          for (let m = 0; m < 12; m++) prevMonthlyTotals[m] += v.months[m];
+          const val = (mIdx >= 0 ? v.months[mIdx] : v.total);
+          if (val > 0 && vehMap[v.name]) {
+            vehMap[v.name].prev += val;
+          }
+        }
+      });
+    }
+
+    const vehBars = Object.values(vehMap);
+
+    // Dựng bảng Summary
     document.getElementById("fdTblHead").innerHTML =
       '<th style="padding:6px; border:1px solid #cbd5e1;">Sr No</th>' +
       '<th style="padding:6px; border:1px solid #cbd5e1; text-align:left;">Particulars</th>' +
@@ -1428,36 +1465,75 @@
     }).join("");
 
     const totalRow = `<tr style="background:#f1f5f9; font-weight:700;">
-      <td colspan="2" style="padding:6px 8px; border:1px solid #cbd5e1;">Total</td>
+      <td colspan="2" style="padding:6px 8px; border:1px solid #cbd5e1;">Total (${FD_DATA.year})</td>
       <td style="padding:6px; border:1px solid #cbd5e1; text-align:center;">Litre</td>
       ${colSums.map(x => `<td style="padding:6px; border:1px solid #cbd5e1; text-align:right;">${x ? Math.round(x).toLocaleString("vi-VN") : "-"}</td>`).join("")}
       <td style="padding:6px; border:1px solid #cbd5e1; text-align:right; color:#0f4c81;">${Math.round(grandTotal).toLocaleString("vi-VN")}</td>
     </tr>`;
-    document.getElementById("fdTblBody").innerHTML = bodyRows + totalRow;
+
+    let compareRows = "";
+    if (hasPrev) {
+      const fmtPctCell = (cur, prev) => {
+        if (!cur || !prev) return `<td style="padding:5px; border:1px solid #cbd5e1; text-align:right; color:#94a3b8;">-</td>`;
+        const pct = ((cur - prev) * 100) / prev;
+        const color = pct > 0 ? "#dc2626" : (pct < 0 ? "#15803d" : "#475569");
+        const sign = pct > 0 ? "+" : "";
+        return `<td style="padding:5px; border:1px solid #cbd5e1; text-align:right; color:${color}; font-weight:600;">${sign}${pct.toFixed(1)}%</td>`;
+      };
+
+      compareRows = `
+        <tr style="background:#f8fafc; color:#475569;">
+          <td colspan="2" style="padding:5px 8px; border:1px solid #cbd5e1;">Total (${FD_DATA.prevYear})</td>
+          <td style="padding:5px; border:1px solid #cbd5e1; text-align:center;">Litre</td>
+          ${prevColSums.map(x => `<td style="padding:5px; border:1px solid #cbd5e1; text-align:right;">${x ? Math.round(x).toLocaleString("vi-VN") : "-"}</td>`).join("")}
+          <td style="padding:5px; border:1px solid #cbd5e1; text-align:right; font-weight:600;">${Math.round(prevGrandTotal).toLocaleString("vi-VN")}</td>
+        </tr>
+        <tr style="background:#fff;">
+          <td colspan="2" style="padding:5px 8px; border:1px solid #cbd5e1; font-style:italic; color:#334155;">So với năm ${FD_DATA.prevYear}</td>
+          <td style="padding:5px; border:1px solid #cbd5e1; text-align:center;">%</td>
+          ${colSums.map((c, i) => fmtPctCell(c, prevColSums[i])).join("")}
+          ${fmtPctCell(grandTotal, prevGrandTotal)}
+        </tr>
+      `;
+    }
+
+    document.getElementById("fdTblBody").innerHTML = bodyRows + totalRow + compareRows;
 
     const dlPlugins = (typeof ChartDataLabels !== "undefined") ? [ChartDataLabels] : [];
 
     // 1. BIỂU ĐỒ CỘT THEO THÁNG
+    const monthlyDatasets = [
+      { label: String(FD_DATA.year), data: monthlyTotals, backgroundColor: "#0f4c81", borderRadius: 4 }
+    ];
+    if (hasPrev) {
+      monthlyDatasets.unshift({
+        label: String(FD_DATA.prevYear),
+        data: prevMonthlyTotals,
+        backgroundColor: "#94a3b8",
+        borderRadius: 4
+      });
+    }
+
     if (FD_CHART_MONTHLY) FD_CHART_MONTHLY.destroy();
     FD_CHART_MONTHLY = new Chart(document.getElementById("fdChartMonthly"), {
       type: "bar",
       plugins: dlPlugins,
       data: {
         labels: FD_DATA.months,
-        datasets: [{ label: "Lít", data: monthlyTotals, backgroundColor: "#0f4c81", borderRadius: 4 }]
+        datasets: monthlyDatasets
       },
       options: {
         responsive: true,
         maintainAspectRatio: false,
         layout: { padding: { top: 22 } },
         plugins: {
-          legend: { display: false },
+          legend: { display: hasPrev, position: "top" },
           datalabels: {
             anchor: "end",
             align: "top",
             offset: 2,
-            color: "#0f172a",
-            font: { size: 10, weight: "bold" },
+            color: (ctx) => ctx.dataset.backgroundColor === "#94a3b8" ? "#64748b" : "#0f172a",
+            font: { size: hasPrev ? 8.5 : 10, weight: "bold" },
             formatter: (v) => v > 0 ? Math.round(v).toLocaleString("vi-VN") : ""
           }
         },
@@ -1508,27 +1584,42 @@
     });
 
     // 3. BIỂU ĐỒ CỘT THEO PHƯƠNG TIỆN
+    const vehDatasets = [
+      { label: String(FD_DATA.year), data: vehBars.map(x => x.cur), backgroundColor: "#0f766e", borderRadius: 3 }
+    ];
+    if (hasPrev) {
+      vehDatasets.unshift({
+        label: String(FD_DATA.prevYear),
+        data: vehBars.map(x => x.prev),
+        backgroundColor: "#cbd5e1",
+        borderRadius: 3
+      });
+    }
+
     if (FD_CHART_VEH) FD_CHART_VEH.destroy();
     FD_CHART_VEH = new Chart(document.getElementById("fdChartVehicle"), {
       type: "bar",
       plugins: dlPlugins,
       data: {
         labels: vehBars.map(x => x.name),
-        datasets: [{ label: "Lít", data: vehBars.map(x => x.val), backgroundColor: "#0f766e", borderRadius: 3 }]
+        datasets: vehDatasets
       },
       options: {
         responsive: true,
         maintainAspectRatio: false,
         layout: { padding: { top: 22 } },
         plugins: {
-          legend: { display: false },
+          legend: { display: hasPrev, position: "top" },
           datalabels: {
             anchor: "end",
             align: "top",
             offset: 2,
             color: "#0f172a",
             font: { size: 9, weight: "bold" },
-            formatter: (v) => v > 0 ? Math.round(v).toLocaleString("vi-VN") : ""
+            formatter: (v, ctx) => {
+              if (hasPrev && ctx.datasetIndex === 0) return ""; // Giữ biểu đồ gọn, chỉ hiện nhãn số năm hiện tại
+              return v > 0 ? Math.round(v).toLocaleString("vi-VN") : "";
+            }
           }
         },
         scales: {
