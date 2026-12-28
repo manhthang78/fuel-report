@@ -870,6 +870,12 @@
         <strong>Chọn tháng:</strong>
         <select id="consSheetSelect" onchange="loadConsumptionMatrix()"></select>
         <input type="text" id="consSearch" placeholder="Tìm xe (RTG, TT, SCBDPT...)" oninput="filterConsumptionRows()" style="min-width:190px;">
+        <div style="display:flex; align-items:center; gap:6px;">
+          <input type="checkbox" id="consChkHideZero" checked onchange="filterConsumptionRows()" style="width:auto; cursor:pointer;">
+          <label for="consChkHideZero" style="margin:0; cursor:pointer; font-size:13px; color:#0f172a;">
+            Ẩn xe không phát sinh
+          </label>
+        </div>
       </div>
       <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
         <span id="consUpdated" style="font-size:12px; color:#64748b;"></span>
@@ -1759,6 +1765,7 @@
     const thead = document.getElementById("consThead");
     const tbody = document.getElementById("consTbody");
     const keyword = (document.getElementById("consSearch").value || "").trim().toLowerCase();
+    const hideZero = document.getElementById("consChkHideZero")?.checked || false;
 
     const dates = Array.isArray(data.dates) ? data.dates : [];
     const totals = Array.isArray(data.totals) ? data.totals : [];
@@ -1788,25 +1795,47 @@
     });
     b += `</tr>`;
 
-    let lastVeh = "";
+    // Gom các dòng (Lít / Giờ / Km / WT) theo từng xe
+    const groups = [];
+    let currentGroup = null;
     rows.forEach(r => {
-      const veh = (r[1] || "").trim();
-      if (veh) lastVeh = veh;
-      if (keyword && !lastVeh.toLowerCase().includes(keyword)) return;
+      const veh = String(r[1] || "").trim();
+      if (veh !== "") {
+        currentGroup = { veh, rows: [r] };
+        groups.push(currentGroup);
+      } else if (currentGroup) {
+        currentGroup.rows.push(r);
+      }
+    });
 
-      const lbl = String(r[2] || "").trim().toLowerCase();
-      const isWt = lbl.includes("wt");
-      let rowCls = "";
-      if (isWt) rowCls = "row-wt";
-      else if (lbl.includes("giờ") || lbl.includes("gio")) rowCls = "row-gio";
-      else if (lbl.includes("km")) rowCls = "row-km";
+    let displayStt = 0;
+    groups.forEach(g => {
+      if (keyword && !g.veh.toLowerCase().includes(keyword)) return;
 
-      b += `<tr class="${rowCls}"><td class="c-stt">${r[0] || ""}</td><td class="c-veh">${r[1] || ""}</td><td class="c-lbl">${r[2] || ""}</td>`;
-      activeColIndices.forEach(i => {
-        const colIdx = i + 3;
-        b += `<td class="${isWt ? "wt-wrap" : ""}">${r[colIdx] || ""}</td>`;
+      // Kiểm tra xe có phát sinh dữ liệu (Lít / Giờ / Km / WT) trong các cột đang hiển thị hay không
+      const hasAnyData = g.rows.some(r =>
+        activeColIndices.some(i => isConsValNotEmpty(r[i + 3]))
+      );
+      if (hideZero && !hasAnyData) return;
+
+      displayStt++;
+      g.rows.forEach((r, idx) => {
+        const lbl = String(r[2] || "").trim().toLowerCase();
+        const isWt = lbl.includes("wt");
+        let rowCls = "";
+        if (isWt) rowCls = "row-wt";
+        else if (lbl.includes("giờ") || lbl.includes("gio")) rowCls = "row-gio";
+        else if (lbl.includes("km")) rowCls = "row-km";
+
+        // Dòng đầu của xe hiển thị STT đánh lại liên tục (1, 2, 3...)
+        const sttCell = idx === 0 ? displayStt : "";
+        b += `<tr class="${rowCls}"><td class="c-stt">${sttCell}</td><td class="c-veh">${r[1] || ""}</td><td class="c-lbl">${r[2] || ""}</td>`;
+        activeColIndices.forEach(i => {
+          const colIdx = i + 3;
+          b += `<td class="${isWt ? "wt-wrap" : ""}">${r[colIdx] || ""}</td>`;
+        });
+        b += `</tr>`;
       });
-      b += `</tr>`;
     });
 
     tbody.innerHTML = b;
