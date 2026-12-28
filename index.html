@@ -669,21 +669,21 @@
   <div id="paneReport" class="hidden">
     <div class="fr-kpi-frame">
       <div class="fr-kpi-title">Trạm nhiên liệu</div>
-    <div class="fr-kpi-grid">
-      <div class="fr-kpi-card"><div class="fr-kpi-label">Tồn đầu tháng</div><div class="fr-kpi-val" id="frKpiOpen">-</div></div>
-      <div class="fr-kpi-card">
-        <div class="fr-kpi-label">Nhập trong tháng</div>
-        <div class="fr-kpi-val" id="frKpiImport">-</div>
-        <div class="fr-kpi-sub" id="frKpiImportCost"></div>
+      <div class="fr-kpi-grid">
+        <div class="fr-kpi-card"><div class="fr-kpi-label">Tồn đầu tháng</div><div class="fr-kpi-val" id="frKpiOpen">-</div></div>
+        <div class="fr-kpi-card">
+          <div class="fr-kpi-label">Nhập trong tháng</div>
+          <div class="fr-kpi-val" id="frKpiImport">-</div>
+          <div class="fr-kpi-sub" id="frKpiImportCost"></div>
+        </div>
+        <div class="fr-kpi-card">
+          <div class="fr-kpi-label">Tổng xuất</div>
+          <div class="fr-kpi-val" id="frKpiExport">-</div>
+          <div class="fr-kpi-sub" id="frKpiExportCost"></div>
+        </div>
+        <div class="fr-kpi-card"><div class="fr-kpi-label">Tồn cuối tháng</div><div class="fr-kpi-val" id="frKpiClose">-</div></div>
+        <div class="fr-kpi-card warn role-operator"><div class="fr-kpi-label">Số dòng lệch IFS</div><div class="fr-kpi-val" id="frKpiDiff">0</div></div>
       </div>
-      <div class="fr-kpi-card">
-        <div class="fr-kpi-label">Tổng xuất</div>
-        <div class="fr-kpi-val" id="frKpiExport">-</div>
-        <div class="fr-kpi-sub" id="frKpiExportCost"></div>
-      </div>
-      <div class="fr-kpi-card"><div class="fr-kpi-label">Tồn cuối tháng</div><div class="fr-kpi-val" id="frKpiClose">-</div></div>
-      <div class="fr-kpi-card warn role-operator"><div class="fr-kpi-label">Số dòng lệch IFS</div><div class="fr-kpi-val" id="frKpiDiff">0</div></div>
-    </div>
       <div class="fr-kpi-title">Máy phát điện</div>
       <div class="fr-kpi-grid">
         <div class="fr-kpi-card"><div class="fr-kpi-label">Tồn đầu tháng</div><div class="fr-kpi-val" id="frGenOpen">-</div></div>
@@ -993,7 +993,6 @@
     if (n === "" || n === null || n === undefined) return NaN;
     if (typeof n === "number") return n;
     let s = String(n).trim().replace(/\s+/g, "");
-    // Nếu chuỗi dạng "79.881" (dấu chấm ngăn cách hàng nghìn ở VN) -> bỏ dấu chấm
     if (/^-?\d{1,3}(\.\d{3})+(,\d+)?$/.test(s)) {
       s = s.replace(/\./g, "").replace(",", ".");
     } else if (s.includes(",") && !s.includes(".")) {
@@ -1171,9 +1170,11 @@
       badge.classList.toggle("hidden", res.diffs.length === 0);
 
       const selDay = document.getElementById("frSelDay");
-      selDay.innerHTML = Array.from({ length: res.daysInMonth }, (_, i) =>
-        `<option value="${i}">Ngày ${i + 1}/${res.monthNum}</option>`
-      ).join("");
+      const customHeaders = Array.isArray(res.dayHeaders) ? res.dayHeaders : [];
+      selDay.innerHTML = Array.from({ length: res.daysInMonth }, (_, i) => {
+        const lbl = customHeaders[i] || (i + 1);
+        return `<option value="${i}">Ngày ${lbl}${res.isCustomCycle ? "" : "/" + res.monthNum}</option>`;
+      }).join("");
       selDay.value = Math.min(new Date().getDate() - 1, res.daysInMonth - 1);
 
       renderFrAll();
@@ -1201,7 +1202,6 @@
       alert(res.message || "Hoàn tất!");
       FD_DATA = null;
       await loadFuelReportData();
-      // Chỉ đánh dấu nếu bảng đang hiển thị đúng tháng/năm vừa đồng bộ
       if (FR_DATA && FR_DATA.monthName === monthName && FR_DATA.year === year) {
         FR_CHANGED = new Set((res.changedCells || []).map(c => `${c.name}|${c.day}`));
         renderFrAll();
@@ -1235,11 +1235,14 @@
     const rows = getFrFilteredRows();
     const col3Label = (FR_DATA.woHeader || 'WT').replace(/;/g, ';<br>');
     let headHtml = `<tr><th class="fr-sc1">STT</th><th class="fr-sc2">Phương tiện</th><th class="fr-sc3">${col3Label}</th><th class="fr-sc4">Tổng ngày</th>`;
+
+    const customHeaders = Array.isArray(FR_DATA.dayHeaders) ? FR_DATA.dayHeaders : [];
     for (let d = 1; d <= FR_DATA.daysInMonth; d++) {
-      const dow = new Date(FR_DATA.year, FR_DATA.monthNum - 1, d).getDay();
-      const isWeekend = (dow === 0 || dow === 6);
+      const label = customHeaders[d - 1] || d;
+      const isWeekend = !FR_DATA.isCustomCycle &&
+        [0, 6].includes(new Date(FR_DATA.year, FR_DATA.monthNum - 1, d).getDay());
       const style = isWeekend ? ' style="background:#fee2e2 !important; color:#dc2626 !important;"' : '';
-      headHtml += `<th${style}>${d}</th>`;
+      headHtml += `<th${style}>${label}</th>`;
     }
     headHtml += '<th>Thành tiền</th><th>Xuất IFS</th><th>Chênh lệch</th><th style="text-align:left;">Transaction ID</th></tr>';
 
@@ -1285,6 +1288,8 @@
   function renderFrCards() {
     if (!FR_DATA) return;
     const dIdx = Number(document.getElementById("frSelDay").value || 0);
+    const customHeaders = Array.isArray(FR_DATA.dayHeaders) ? FR_DATA.dayHeaders : [];
+    const dayLabel = customHeaders[dIdx] || (dIdx + 1);
     const list = getFrFilteredRows().filter(r => r.days[dIdx] !== "" && Number(r.days[dIdx]) > 0);
     const html = list.map(r => `
       <div class="fr-day-row">
@@ -1293,7 +1298,7 @@
       </div>
     `).join("");
     document.getElementById("frCardsBox").innerHTML =
-      `<div style="font-weight:700; margin-bottom:8px; color:#1e3a8a;">Ngày ${dIdx + 1}/${FR_DATA.monthNum}/${FR_DATA.year} — ${list.length} xe phát sinh</div>` +
+      `<div style="font-weight:700; margin-bottom:8px; color:#1e3a8a;">Ngày ${dayLabel}${FR_DATA.isCustomCycle ? " (T" + FR_DATA.monthNum + "/" + FR_DATA.year + ")" : "/" + FR_DATA.monthNum + "/" + FR_DATA.year} — ${list.length} xe phát sinh</div>` +
       (html || '<div style="color:#64748b;">Không có xe phát sinh trong ngày này.</div>');
   }
 
@@ -1432,7 +1437,7 @@
 
     const dlPlugins = (typeof ChartDataLabels !== "undefined") ? [ChartDataLabels] : [];
 
-    // 1. BIỂU ĐỒ CỘT THEO THÁNG (hiện số trên đỉnh cột)
+    // 1. BIỂU ĐỒ CỘT THEO THÁNG
     if (FD_CHART_MONTHLY) FD_CHART_MONTHLY.destroy();
     FD_CHART_MONTHLY = new Chart(document.getElementById("fdChartMonthly"), {
       type: "bar",
@@ -1460,7 +1465,7 @@
       }
     });
 
-    // 2. BIỂU ĐỒ TRÒN PIE (hiện % trên miếng bánh, di chuột vào hiện số lượng + %)
+    // 2. BIỂU ĐỒ TRÒN PIE
     if (FD_CHART_PIE) FD_CHART_PIE.destroy();
     FD_CHART_PIE = new Chart(document.getElementById("fdChartPie"), {
       type: "pie",
@@ -1502,7 +1507,7 @@
       }
     });
 
-    // 3. BIỂU ĐỒ CỘT THEO PHƯƠNG TIỆN (hiện số trên đỉnh cột)
+    // 3. BIỂU ĐỒ CỘT THEO PHƯƠNG TIỆN
     if (FD_CHART_VEH) FD_CHART_VEH.destroy();
     FD_CHART_VEH = new Chart(document.getElementById("fdChartVehicle"), {
       type: "bar",
@@ -1635,12 +1640,11 @@
     if (v === null || v === undefined) return false;
     const s = String(v).trim();
     if (s === "" || s === "-" || s === "–") return false;
-    // Bỏ qua các ô chỉ có giá trị số 0 (VD: "0", "0.0", "0,00")
     const num = Number(s.replace(/\./g, "").replace(",", "."));
     if (!isNaN(num) && num === 0) return false;
     return true;
   }
-  
+
   function renderConsumptionTable(data) {
     const thead = document.getElementById("consThead");
     const tbody = document.getElementById("consTbody");
@@ -1650,11 +1654,10 @@
     const totals = Array.isArray(data.totals) ? data.totals : [];
     const rows = Array.isArray(data.rows) ? data.rows : [];
 
-    // Xác định chỉ số các cột ngày thực sự có giá trị (dựa trên dòng Tổng hoặc các dòng xe)
     const maxCols = Math.max(dates.length, totals.length);
     const activeColIndices = [];
     for (let i = 0; i < maxCols; i++) {
-      const colIdx = i + 3; // Vì 0: STT, 1: Phương tiện, 2: Chỉ số
+      const colIdx = i + 3;
       const hasTotal = isConsValNotEmpty(totals[i]);
       const hasRowValue = rows.some(r => isConsValNotEmpty(r?.[colIdx]));
       if (hasTotal || hasRowValue) {
@@ -1662,7 +1665,6 @@
       }
     }
 
-    // Vẽ dòng tiêu đề (chỉ gồm các cột có giá trị)
     let h = `<tr><th class="c-stt">STT</th><th class="c-veh">Phương tiện</th><th class="c-lbl">Chỉ số</th>`;
     activeColIndices.forEach(i => {
       h += `<th>${dates[i] || ""}</th>`;
@@ -1670,14 +1672,12 @@
     h += `</tr>`;
     thead.innerHTML = h;
 
-    // Vẽ dòng TỔNG NGÀY (khớp đúng các cột đang hiển thị)
     let b = `<tr class="total-row"><td class="c-stt"></td><td class="c-veh">TỔNG NGÀY</td><td class="c-lbl">Lít</td>`;
     activeColIndices.forEach(i => {
       b += `<td>${totals[i] || ""}</td>`;
     });
     b += `</tr>`;
 
-    // Vẽ dữ liệu từng dòng phương tiện
     let lastVeh = "";
     rows.forEach(r => {
       const veh = (r[1] || "").trim();
@@ -1735,7 +1735,8 @@
 
       const aoaFr = [];
       const frHeader = ["STT", "Phương tiện", "WT", "Tổng"];
-      for (let d = 1; d <= FR_DATA.daysInMonth; d++) frHeader.push(d);
+      const customFrHeaders = Array.isArray(FR_DATA.dayHeaders) ? FR_DATA.dayHeaders : [];
+      for (let d = 1; d <= FR_DATA.daysInMonth; d++) frHeader.push(customFrHeaders[d - 1] || d);
       frHeader.push("Thành tiền", "Xuất IFS", "Chênh lệch", "Transaction ID");
       aoaFr.push(frHeader);
 
@@ -1751,11 +1752,10 @@
       const consTotals = Array.isArray(consRawData.totals) ? consRawData.totals : [];
       const consRows = Array.isArray(consRawData.rows) ? consRawData.rows : [];
 
-      // Lọc chỉ giữ các cột ngày thực sự có dữ liệu (dòng Tổng hoặc bất kỳ dòng xe nào)
       const maxConsCols = Math.max(consDates.length, consTotals.length);
       const activeConsCols = [];
       for (let i = 0; i < maxConsCols; i++) {
-        const colIdx = i + 3; // 0: STT, 1: Phương tiện, 2: Chỉ số
+        const colIdx = i + 3;
         const hasTotal = isConsValNotEmpty(consTotals[i]);
         const hasRowVal = consRows.some(r => isConsValNotEmpty(r?.[colIdx]));
         if (hasTotal || hasRowVal) {
