@@ -1636,17 +1636,40 @@
     const tbody = document.getElementById("consTbody");
     const keyword = (document.getElementById("consSearch").value || "").trim().toLowerCase();
 
+    const dates = Array.isArray(data.dates) ? data.dates : [];
+    const totals = Array.isArray(data.totals) ? data.totals : [];
+    const rows = Array.isArray(data.rows) ? data.rows : [];
+
+    // Xác định chỉ số các cột ngày thực sự có giá trị (dựa trên dòng Tổng hoặc các dòng xe)
+    const maxCols = Math.max(dates.length, totals.length);
+    const activeColIndices = [];
+    for (let i = 0; i < maxCols; i++) {
+      const colIdx = i + 3; // Vì 0: STT, 1: Phương tiện, 2: Chỉ số
+      const hasTotal = String(totals[i] ?? "").trim() !== "";
+      const hasRowValue = rows.some(r => String(r?.[colIdx] ?? "").trim() !== "");
+      if (hasTotal || hasRowValue) {
+        activeColIndices.push(i);
+      }
+    }
+
+    // Vẽ dòng tiêu đề (chỉ gồm các cột có giá trị)
     let h = `<tr><th class="c-stt">STT</th><th class="c-veh">Phương tiện</th><th class="c-lbl">Chỉ số</th>`;
-    data.dates.forEach(d => { h += `<th>${d || ""}</th>`; });
+    activeColIndices.forEach(i => {
+      h += `<th>${dates[i] || ""}</th>`;
+    });
     h += `</tr>`;
     thead.innerHTML = h;
 
+    // Vẽ dòng TỔNG NGÀY (khớp đúng các cột đang hiển thị)
     let b = `<tr class="total-row"><td class="c-stt"></td><td class="c-veh">TỔNG NGÀY</td><td class="c-lbl">Lít</td>`;
-    data.totals.forEach(t => { b += `<td>${t || ""}</td>`; });
+    activeColIndices.forEach(i => {
+      b += `<td>${totals[i] || ""}</td>`;
+    });
     b += `</tr>`;
 
+    // Vẽ dữ liệu từng dòng phương tiện
     let lastVeh = "";
-    data.rows.forEach(r => {
+    rows.forEach(r => {
       const veh = (r[1] || "").trim();
       if (veh) lastVeh = veh;
       if (keyword && !lastVeh.toLowerCase().includes(keyword)) return;
@@ -1659,7 +1682,10 @@
       else if (lbl.includes("km")) rowCls = "row-km";
 
       b += `<tr class="${rowCls}"><td class="c-stt">${r[0] || ""}</td><td class="c-veh">${r[1] || ""}</td><td class="c-lbl">${r[2] || ""}</td>`;
-      for (let c = 3; c < 34; c++) b += `<td class="${isWt ? "wt-wrap" : ""}">${r[c] || ""}</td>`;
+      activeColIndices.forEach(i => {
+        const colIdx = i + 3;
+        b += `<td class="${isWt ? "wt-wrap" : ""}">${r[colIdx] || ""}</td>`;
+      });
       b += `</tr>`;
     });
 
@@ -1711,18 +1737,41 @@
       });
       XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(aoaFr), "Báo cáo nhiên liệu");
 
+      const consDates = Array.isArray(consRawData.dates) ? consRawData.dates : [];
+      const consTotals = Array.isArray(consRawData.totals) ? consRawData.totals : [];
+      const consRows = Array.isArray(consRawData.rows) ? consRawData.rows : [];
+
+      // Lọc chỉ giữ các cột ngày thực sự có dữ liệu (dòng Tổng hoặc bất kỳ dòng xe nào)
+      const maxConsCols = Math.max(consDates.length, consTotals.length);
+      const activeConsCols = [];
+      for (let i = 0; i < maxConsCols; i++) {
+        const colIdx = i + 3; // 0: STT, 1: Phương tiện, 2: Chỉ số
+        const hasTotal = String(consTotals[i] ?? "").trim() !== "";
+        const hasRowVal = consRows.some(r => String(r?.[colIdx] ?? "").trim() !== "");
+        if (hasTotal || hasRowVal) {
+          activeConsCols.push(i);
+        }
+      }
+
       const aoaCons = [];
       const consHeader = ["STT", "Phương tiện", "Chỉ số"];
-      (consRawData.dates || []).forEach(d => consHeader.push(d || ""));
+      activeConsCols.forEach(i => consHeader.push(consDates[i] || ""));
       aoaCons.push(consHeader);
 
       const consTotal = ["", "TỔNG NGÀY", "Lít"];
-      (consRawData.totals || []).forEach(t => consTotal.push(t || ""));
+      activeConsCols.forEach(i => consTotal.push(consTotals[i] || ""));
       aoaCons.push(consTotal);
 
-      (consRawData.rows || []).forEach(r => {
-        const row = [];
-        for (let c = 0; c < 34; c++) row.push(r[c] !== undefined ? r[c] : "");
+      consRows.forEach(r => {
+        const row = [
+          r[0] !== undefined ? r[0] : "",
+          r[1] !== undefined ? r[1] : "",
+          r[2] !== undefined ? r[2] : ""
+        ];
+        activeConsCols.forEach(i => {
+          const val = r[i + 3];
+          row.push(val !== undefined ? val : "");
+        });
         aoaCons.push(row);
       });
       XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(aoaCons), "Tiêu thụ nhiên liệu");
