@@ -1631,6 +1631,16 @@
     }
   }
 
+  function isConsValNotEmpty(v) {
+    if (v === null || v === undefined) return false;
+    const s = String(v).trim();
+    if (s === "" || s === "-" || s === "–") return false;
+    // Bỏ qua các ô chỉ có giá trị số 0 (VD: "0", "0.0", "0,00")
+    const num = Number(s.replace(/\./g, "").replace(",", "."));
+    if (!isNaN(num) && num === 0) return false;
+    return true;
+  }
+  
   function renderConsumptionTable(data) {
     const thead = document.getElementById("consThead");
     const tbody = document.getElementById("consTbody");
@@ -1645,8 +1655,8 @@
     const activeColIndices = [];
     for (let i = 0; i < maxCols; i++) {
       const colIdx = i + 3; // Vì 0: STT, 1: Phương tiện, 2: Chỉ số
-      const hasTotal = String(totals[i] ?? "").trim() !== "";
-      const hasRowValue = rows.some(r => String(r?.[colIdx] ?? "").trim() !== "");
+      const hasTotal = isConsValNotEmpty(totals[i]);
+      const hasRowValue = rows.some(r => isConsValNotEmpty(r?.[colIdx]));
       if (hasTotal || hasRowValue) {
         activeColIndices.push(i);
       }
@@ -1746,8 +1756,8 @@
       const activeConsCols = [];
       for (let i = 0; i < maxConsCols; i++) {
         const colIdx = i + 3; // 0: STT, 1: Phương tiện, 2: Chỉ số
-        const hasTotal = String(consTotals[i] ?? "").trim() !== "";
-        const hasRowVal = consRows.some(r => String(r?.[colIdx] ?? "").trim() !== "");
+        const hasTotal = isConsValNotEmpty(consTotals[i]);
+        const hasRowVal = consRows.some(r => isConsValNotEmpty(r?.[colIdx]));
         if (hasTotal || hasRowVal) {
           activeConsCols.push(i);
         }
