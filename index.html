@@ -1854,7 +1854,7 @@
     h += `</tr>`;
     thead.innerHTML = h;
 
-    let b = `<tr class="total-row"><td class="c-stt"></td><td class="c-veh">TỔNG NGÀY</td><td class="c-lbl"></td>`;
+    let b = `<tr class="total-row"><td class="c-stt">STT</td><td class="c-veh">TỔNG NGÀY</td><td class="c-lbl"></td>`;
     activeColIndices.forEach(i => {
       b += `<td>${totals[i] || ""}</td>`;
     });
