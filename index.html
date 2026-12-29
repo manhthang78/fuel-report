@@ -1304,7 +1304,7 @@
   function renderFrGrid() {
     const rows = getFrFilteredRows();
     const col3Label = (FR_DATA.woHeader || 'WT').replace(/;/g, ';<br>');
-    let headHtml = `<tr><th class="fr-sc1">STT</th><th class="fr-sc2">Phương tiện</th><th class="fr-sc3">${col3Label}</th><th class="fr-sc4">Ngày</th>`;
+    let headHtml = `<tr><th class="fr-sc1"></th><th class="fr-sc2">Phương tiện</th><th class="fr-sc3">${col3Label}</th><th class="fr-sc4">Ngày</th>`;
 
     const customHeaders = Array.isArray(FR_DATA.dayHeaders) ? FR_DATA.dayHeaders : [];
     const customWeekends = Array.isArray(FR_DATA.dayWeekends) ? FR_DATA.dayWeekends : [];
@@ -1322,7 +1322,7 @@
     const totals = Array.isArray(FR_DATA.dailyTotals) ? FR_DATA.dailyTotals : [];
     const totalDaySum = totals.reduce((acc, v) => acc + (Number(v) || 0), 0);
     let totalRowHtml = '<tr style="background:#f1f5f9; font-weight:700;">' +
-      '<th class="fr-sc1" style="background:#f1f5f9 !important;"></th>' +
+      '<th class="fr-sc1" style="background:#f1f5f9 !important;">STT</th>' +
       '<th class="fr-sc2" style="background:#f1f5f9 !important; text-align:left !important;">Tổng</th>' +
       '<th class="fr-sc3" style="background:#f1f5f9 !important;"></th>' +
       `<th class="fr-sc4" style="background:#f1f5f9 !important; text-align:right !important;">${totalDaySum > 0 ? frFmt(totalDaySum) : ""}</th>`;
