@@ -547,6 +547,21 @@
     .fr-kpi-title { font-size: 13px; font-weight: 700; color: #334155; margin: 0 0 6px; }
     .fr-kpi-frame .fr-kpi-grid { margin-bottom: 10px; }
     .fr-kpi-frame .fr-kpi-grid:last-child { margin-bottom: 0; }
+    .nav-diff-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #fff7ed;
+  border: 1px solid #fdba74;
+  border-radius: 10px;
+  padding: 6px 14px;
+  margin-left: auto;
+  cursor: pointer;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+}
+.nav-diff-badge:hover { background: #ffedd5; }
+.nav-diff-label { font-size: 12px; font-weight: 600; color: #9a3412; }
+.nav-diff-val { font-size: 16px; font-weight: 700; color: #c2410c; }
   </style>
 </head>
 <body>
@@ -570,18 +585,24 @@
 
   <!-- THANH TAB ĐIỀU HƯỚNG -->
   <div class="nav-bar">
-    <div class="nav-tabs">
-      <button class="nav-tab active role-operator" id="tabBtnControl" onclick="switchMainTab('control')">
-        ⚙️ Đồng bộ &amp; Lập phiếu
-      </button>
-      <button class="nav-tab" id="tabBtnReport" onclick="switchMainTab('report')">
-        📊 Báo cáo Nhiên liệu
-      </button>
-      <button class="nav-tab" id="tabBtnCons" onclick="switchMainTab('cons')">
-        📈 Tiêu thụ Nhiên liệu
-      </button>
-    </div>
+  <div class="nav-tabs">
+    <button class="nav-tab active role-operator" id="tabBtnControl" onclick="switchMainTab('control')">
+      ⚙️ Đồng bộ &amp; Lập phiếu
+    </button>
+    <button class="nav-tab" id="tabBtnReport" onclick="switchMainTab('report')">
+      📊 Báo cáo Nhiên liệu
+    </button>
+    <button class="nav-tab" id="tabBtnCons" onclick="switchMainTab('cons')">
+      📈 Tiêu thụ Nhiên liệu
+    </button>
   </div>
+
+  <!-- THẺ SỐ DÒNG LỆCH IFS TÁCH RỜI SÁT LỀ PHẢI -->
+  <div class="nav-diff-badge role-operator" onclick="if(!document.getElementById('paneReport').classList.contains('hidden')) switchFrSubTab('diff'); else { switchMainTab('report'); switchFrSubTab('diff'); }" title="Xem danh sách dòng lệch IFS">
+    <span class="nav-diff-label">Số dòng lệch IFS</span>
+    <span class="nav-diff-val" id="frKpiDiff">0</span>
+  </div>
+</div>
 
   <!-- TAB 1: ĐỒNG BỘ & LẬP PHIẾU -->
   <div id="paneControl">
@@ -668,30 +689,53 @@
   <!-- TAB 2: BÁO CÁO NHIÊN LIỆU -->
   <div id="paneReport" class="hidden">
     <div class="fr-kpi-frame">
-      <div class="fr-kpi-title">Trạm nhiên liệu</div>
-      <div class="fr-kpi-grid">
-        <div class="fr-kpi-card"><div class="fr-kpi-label">Tồn đầu tháng</div><div class="fr-kpi-val" id="frKpiOpen">-</div></div>
-        <div class="fr-kpi-card">
-          <div class="fr-kpi-label">Nhập trong tháng</div>
-          <div class="fr-kpi-val" id="frKpiImport">-</div>
-          <div class="fr-kpi-sub" id="frKpiImportCost"></div>
-        </div>
-        <div class="fr-kpi-card">
-          <div class="fr-kpi-label">Tổng xuất</div>
-          <div class="fr-kpi-val" id="frKpiExport">-</div>
-          <div class="fr-kpi-sub" id="frKpiExportCost"></div>
-        </div>
-        <div class="fr-kpi-card"><div class="fr-kpi-label">Tồn cuối tháng</div><div class="fr-kpi-val" id="frKpiClose">-</div></div>
-        <div class="fr-kpi-card warn role-operator"><div class="fr-kpi-label">Số dòng lệch IFS</div><div class="fr-kpi-val" id="frKpiDiff">0</div></div>
-      </div>
-      <div class="fr-kpi-title">Máy phát điện</div>
-      <div class="fr-kpi-grid">
-        <div class="fr-kpi-card"><div class="fr-kpi-label">Tồn đầu tháng</div><div class="fr-kpi-val" id="frGenOpen">-</div></div>
-        <div class="fr-kpi-card"><div class="fr-kpi-label">Nhập trong tháng</div><div class="fr-kpi-val" id="frGenImport">-</div><div class="fr-kpi-sub" id="frGenImportCost"></div></div>
-        <div class="fr-kpi-card"><div class="fr-kpi-label">Tiêu hao trong tháng</div><div class="fr-kpi-val" id="frGenExport">-</div><div class="fr-kpi-sub" id="frGenExportCost"></div></div>
-        <div class="fr-kpi-card"><div class="fr-kpi-label">Tồn cuối tháng</div><div class="fr-kpi-val" id="frGenClose">-</div></div>
-      </div>
+  <div class="fr-kpi-title">Trạm nhiên liệu</div>
+  <div class="fr-kpi-grid">
+    <div class="fr-kpi-card">
+      <div class="fr-kpi-label">Tồn đầu tháng</div>
+      <div class="fr-kpi-val" id="frKpiOpen">-</div>
+      <div class="fr-kpi-sub" id="frKpiOpenCost"></div>
     </div>
+    <div class="fr-kpi-card">
+      <div class="fr-kpi-label">Nhập trong tháng</div>
+      <div class="fr-kpi-val" id="frKpiImport">-</div>
+      <div class="fr-kpi-sub" id="frKpiImportCost"></div>
+    </div>
+    <div class="fr-kpi-card">
+      <div class="fr-kpi-label">Tổng xuất</div>
+      <div class="fr-kpi-val" id="frKpiExport">-</div>
+      <div class="fr-kpi-sub" id="frKpiExportCost"></div>
+    </div>
+    <div class="fr-kpi-card">
+      <div class="fr-kpi-label">Tồn cuối tháng</div>
+      <div class="fr-kpi-val" id="frKpiClose">-</div>
+      <div class="fr-kpi-sub" id="frKpiCloseCost"></div>
+    </div>
+  </div>
+  <div class="fr-kpi-title">Máy phát điện</div>
+  <div class="fr-kpi-grid">
+    <div class="fr-kpi-card">
+      <div class="fr-kpi-label">Tồn đầu tháng</div>
+      <div class="fr-kpi-val" id="frGenOpen">-</div>
+      <div class="fr-kpi-sub" id="frGenOpenCost"></div>
+    </div>
+    <div class="fr-kpi-card">
+      <div class="fr-kpi-label">Nhập trong tháng</div>
+      <div class="fr-kpi-val" id="frGenImport">-</div>
+      <div class="fr-kpi-sub" id="frGenImportCost"></div>
+    </div>
+    <div class="fr-kpi-card">
+      <div class="fr-kpi-label">Tiêu hao trong tháng</div>
+      <div class="fr-kpi-val" id="frGenExport">-</div>
+      <div class="fr-kpi-sub" id="frGenExportCost"></div>
+    </div>
+    <div class="fr-kpi-card">
+      <div class="fr-kpi-label">Tồn cuối tháng</div>
+      <div class="fr-kpi-val" id="frGenClose">-</div>
+      <div class="fr-kpi-sub" id="frGenCloseCost"></div>
+    </div>
+  </div>
+</div>
 
     <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
       <div class="fr-subtabs">
@@ -1160,22 +1204,27 @@
       FR_DATA = res;
       meta.textContent = `Tháng ${res.monthNum}/${res.year} · ${res.isLocked ? "🔒 Đã chốt sổ" : "🔓 Đang mở"} · Cập nhật: ${res.updatedAt}`;
 
+      const openCostVal   = Number(res.kpi.openCost) || 0;
       const importCostVal = Number(res.kpi.importCost) || 0;
       const exportCostVal = Number(res.kpi.exportCost ?? res.totalCostAJ) || 0;
+      const closeCostVal  = Number(res.kpi.closeCost) || 0;
 
       const gen = res.kpi.gen || {};
-      const setTxt = (id, t) => { document.getElementById(id).textContent = t; };
+      const setTxt = (id, t) => { const el = document.getElementById(id); if (el) el.textContent = t; };
       [["Open", "openStock"], ["Import", "importQty"], ["Export", "exportTotal"], ["Close", "closeStock"]]
         .forEach(([id, k]) => setTxt("frGen" + id, frFmt(gen[k] || 0) + " L"));
-      [["Import", "importCost"], ["Export", "exportCost"]]
-        .forEach(([id, k]) => setTxt(`frGen${id}Cost`, gen[k] ? frFmt(Math.round(gen[k])) + " đ" : ""));
-      document.getElementById("frKpiOpen").textContent = frFmt(res.kpi.openStock) + " L";
-      document.getElementById("frKpiImport").textContent = frFmt(res.kpi.importQty) + " L";
-      document.getElementById("frKpiImportCost").textContent = importCostVal > 0 ? frFmtMoney(importCostVal) + " đ" : "";
-      document.getElementById("frKpiExport").textContent = frFmt(res.kpi.exportTotal) + " L";
-      document.getElementById("frKpiExportCost").textContent = exportCostVal > 0 ? frFmtMoney(exportCostVal) + " đ" : "";
-      document.getElementById("frKpiClose").textContent = frFmt(res.kpi.closeStock) + " L";
-      document.getElementById("frKpiDiff").textContent = res.diffs.length;
+      [["Open", "openCost"], ["Import", "importCost"], ["Export", "exportCost"], ["Close", "closeCost"]]
+        .forEach(([id, k]) => setTxt(`frGen${id}Cost`, gen[k] ? frFmtMoney(gen[k]) + " đ" : ""));
+
+      setTxt("frKpiOpen", frFmt(res.kpi.openStock) + " L");
+      setTxt("frKpiOpenCost", openCostVal ? frFmtMoney(openCostVal) + " đ" : "");
+      setTxt("frKpiImport", frFmt(res.kpi.importQty) + " L");
+      setTxt("frKpiImportCost", importCostVal ? frFmtMoney(importCostVal) + " đ" : "");
+      setTxt("frKpiExport", frFmt(res.kpi.exportTotal) + " L");
+      setTxt("frKpiExportCost", exportCostVal ? frFmtMoney(exportCostVal) + " đ" : "");
+      setTxt("frKpiClose", frFmt(res.kpi.closeStock) + " L");
+      setTxt("frKpiCloseCost", closeCostVal ? frFmtMoney(closeCostVal) + " đ" : "");
+      setTxt("frKpiDiff", res.diffs.length);
 
       const badge = document.getElementById("frDiffBadge");
       badge.textContent = res.diffs.length;
