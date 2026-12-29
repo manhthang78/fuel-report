@@ -562,10 +562,7 @@
 .nav-diff-badge:hover { background: #ffedd5; }
 .nav-diff-label { font-size: 12px; font-weight: 600; color: #9a3412; }
 .nav-diff-val { font-size: 16px; font-weight: 700; color: #c2410c; }
-    .ifs-login { display:grid; gap:8px; margin-bottom:8px; font-size:12px; }
-  .ifs-login label { display:grid; gap:3px; }
-  .ifs-login input, .ifs-login select { width:100%; box-sizing:border-box; padding:7px 9px; border:1px solid #cbd5e1; border-radius:6px; font:inherit; }
-</style>
+  </style>
 </head>
 <body>
 
@@ -626,17 +623,6 @@
 
         <div>
           <hr class="divider">
-          <div class="ifs-login">
-            <label>Môi trường IFS
-              <select id="ifsBaseUrl" onchange="clearIfsSession()">
-                <option value="https://ifstest.hhit.com.vn">Test (ifstest)</option>
-                <option value="https://ifscloud.hhit.com.vn">Chính thức (ifscloud)</option>
-              </select>
-            </label>
-            <label>Tài khoản <input type="text" id="ifsUser" autocomplete="username"></label>
-            <label>Mật khẩu <input type="password" id="ifsPass" autocomplete="current-password" onkeydown="if(event.key==='Enter') loginIfs()"></label>
-          </div>
-          <button class="btn-outline-blue" onclick="loginIfs()">Đăng nhập IFS</button>
           <button class="btn-teal" onclick="triggerIfsSync()">
             🔄 Đồng bộ IFS Cloud &rarr; Inv_Trans
           </button>
@@ -2049,30 +2035,56 @@
     applyRoleAccess();
   });
 
-  function clearIfsSession() {
-    sessionStorage.removeItem("hhit_ifs_session");
-  }
+  window.addEventListener("message", (event) => {
+    if (event.source !== window || !event.data || event.data.type !== "HHIT_IFS_SYNC_RESULT") return;
+    stopLiveProgress();
+    setAllButtonsDisabled(false);
+    const res = event.data.result;
+    if (res && res.success) {
+      appendLog("✅ " + (res.message || "Đồng bộ Inv_Trans hoàn tất!"), "ok");
+      callApi("status", {}, true);
+    } else {
+      appendLog("❌ Lỗi đồng bộ IFS (Inv_Trans): " + (res?.message || "Hãy mở/tải lại tab IFS Cloud trên trình duyệt rồi thử lại."), "err");
+    }
+  });
 
-  async function loginIfs() {
-    const username = document.getElementById("ifsUser").value.trim();
-    const passInput = document.getElementById("ifsPass");
-    if (!username || !passInput.value) { appendLog("❌ Hãy nhập tài khoản và mật khẩu IFS.", "err"); return; }
-    clearIfsSession();
-    const data = await callApi("ifs_login", {
-      baseUrl: document.getElementById("ifsBaseUrl").value,
-      username: username,
-      password: passInput.value
+  async function ifsApi(action) {
+    const resp = await fetch(GAS_WEBAPP_URL, {
+      method: "POST",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify({ action: action, token: GAS_API_TOKEN })
     });
-    passInput.value = "";
-    if (data && data.success) sessionStorage.setItem("hhit_ifs_session", data.sessionId);
+    const data = await resp.json();
+    if (!data.success) throw new Error(data.message);
+    return data;
   }
 
   async function triggerIfsSync() {
-    const sessionId = sessionStorage.getItem("hhit_ifs_session");
-    if (!sessionId) { appendLog("❌ Hãy đăng nhập IFS trước khi đồng bộ.", "err"); return; }
-    const data = await callApi("sync_ifs", { sessionId: sessionId });
-    if (data && data.needLogin) clearIfsSession();
-    if (data && data.success) callApi("status", {}, true);
+    setAllButtonsDisabled(true);
+    startLiveProgress("ifs_sync", [
+      { sec: 0, text: "Đang gửi yêu cầu đồng bộ IFS..." },
+      { sec: 3, text: "Đang chờ app Python trên máy trạm xử lý..." }
+    ]);
+    try {
+      const id = (await ifsApi("request_ifs_sync")).requestId;
+      const deadline = Date.now() + 180000;
+      while (Date.now() < deadline) {
+        await new Promise(r => setTimeout(r, 5000));
+        const result = (await ifsApi("check_ifs_request")).result;
+        if (result && result.id === id) {
+          stopLiveProgress();
+          appendLog((result.ok ? "✅ " : "❌ ") + result.message, result.ok ? "ok" : "err");
+          if (result.ok) callApi("status", {}, true);
+          return;
+        }
+      }
+      appendLog("⚠️ Chưa có phản hồi sau 3 phút. Kiểm tra máy trạm và app Python đang chạy.", "err");
+    } catch (err) {
+      appendLog("❌ Lỗi đồng bộ IFS: " + err.message, "err");
+    } finally {
+      stopLiveProgress();
+      setAllButtonsDisabled(false);
+    }
   }
 
   function startLiveProgress(actionKey, customSteps) {
