@@ -1304,7 +1304,7 @@
   function renderFrGrid() {
     const rows = getFrFilteredRows();
     const col3Label = (FR_DATA.woHeader || 'WT').replace(/;/g, ';<br>');
-    let headHtml = `<tr><th class="fr-sc1">STT</th><th class="fr-sc2">Phương tiện</th><th class="fr-sc3">${col3Label}</th><th class="fr-sc4">Tổng ngày</th>`;
+    let headHtml = `<tr><th class="fr-sc1">STT</th><th class="fr-sc2">Phương tiện</th><th class="fr-sc3">${col3Label}</th><th class="fr-sc4">Ngày</th>`;
 
     const customHeaders = Array.isArray(FR_DATA.dayHeaders) ? FR_DATA.dayHeaders : [];
     const customWeekends = Array.isArray(FR_DATA.dayWeekends) ? FR_DATA.dayWeekends : [];
