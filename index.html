@@ -431,13 +431,15 @@
       white-space: nowrap;
     }
     table.fr-tbl thead th {
-      position: sticky;
-      top: 0;
       background: #e9eef6;
-      z-index: 10;
       font-weight: 700;
       text-align: center;
       color: #0f172a;
+    }
+    table.fr-tbl thead tr:first-child th {
+      position: sticky;
+      top: 0;
+      z-index: 10;
     }
     /* Chỉ neo duy nhất cột Phương tiện (fr-sc2) sát lề trái */
     .fr-sc1 { background: #fff; text-align: center !important; width: 38px; min-width: 38px; max-width: 38px; }
