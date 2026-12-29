@@ -431,16 +431,23 @@
       white-space: nowrap;
     }
     table.fr-tbl thead th {
+      position: sticky;
       background: #e9eef6;
       font-weight: 700;
       text-align: center;
       color: #0f172a;
     }
     table.fr-tbl thead tr:first-child th {
-      position: sticky;
       top: 0;
       z-index: 10;
     }
+    table.fr-tbl thead tr:nth-child(2) th {
+      top: 40px; /* giá trị dự phòng trước khi JS đo thực tế */
+      z-index: 9;
+      background: #f1f5f9;
+    }
+    thead tr:first-child .fr-sc2 { z-index: 16; background: #e9eef6 !important; }
+    thead tr:nth-child(2) .fr-sc2 { z-index: 15; background: #f1f5f9 !important; }
     /* Chỉ neo duy nhất cột Phương tiện (fr-sc2) sát lề trái */
     .fr-sc1 { background: #fff; text-align: center !important; width: 38px; min-width: 38px; max-width: 38px; }
     .fr-sc2 { position: sticky; left: 0; background: #fff; z-index: 6; text-align: left !important; width: 145px; min-width: 145px; max-width: 145px; font-weight: 600; box-shadow: 2px 0 4px rgba(15, 23, 42, 0.08); }
@@ -1330,6 +1337,13 @@
       '<th colspan="3" style="background:#f1f5f9 !important;"></th></tr>';
 
     document.getElementById("frTblHead").innerHTML = headHtml + totalRowHtml;
+    const frHeadEl = document.getElementById("frTblHead");
+    if (frHeadEl.rows.length >= 2) {
+      const firstRowH = Math.ceil(frHeadEl.rows[0].getBoundingClientRect().height);
+      Array.from(frHeadEl.rows[1].cells).forEach(th => {
+        th.style.top = (firstRowH - 1) + "px";
+      });
+    }
 
     const bodyHtml = rows.map((r, idx) => {
       const displayStt = idx + 1;
