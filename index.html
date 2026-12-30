@@ -1919,18 +1919,23 @@
 
   // ===== TẠO ẢNH LOGO HATECO HHIT (PNG Base64) CHO EXCEL & PDF =====
 // ===== 1. LOGO HATECO HHIT CHUẨN (5 DẢI XANH - TRẮNG - ĐỎ - TRẮNG - XANH BẰNG NHAU) =====
-const HHIT_LOGO_SVG = `<svg xmlns="http://www.w3.org/2000/svg" width="280" height="72" viewBox="0 0 280 72">
-  <g transform="translate(8,2) skewX(-13)">
-    <text x="0" y="42" font-family="Arial, Helvetica, sans-serif" font-weight="900" font-size="42" fill="#1A1951" letter-spacing="1.5">HAT</text>
-    <!-- Chữ E cách điệu: 5 dải bằng nhau (mỗi dải cao 6px -> tổng 30px, từ y=12 đến y=42) -->
-    <rect x="97" y="12" width="38" height="6" fill="#1A1951"/>
-    <rect x="97" y="18" width="38" height="6" fill="#FFFFFF"/>
-    <rect x="97" y="24" width="38" height="6" fill="#E82228"/>
-    <rect x="97" y="30" width="38" height="6" fill="#FFFFFF"/>
-    <rect x="97" y="36" width="38" height="6" fill="#1A1951"/>
-    <text x="143" y="42" font-family="Arial, Helvetica, sans-serif" font-weight="900" font-size="42" fill="#1A1951" letter-spacing="1.5">CO</text>
-    <text x="176" y="61" font-family="Arial, Helvetica, sans-serif" font-weight="800" font-size="14" fill="#E82228" letter-spacing="1.8">HHIT</text>
+const HHIT_LOGO_SVG = `<svg xmlns="http://www.w3.org/2000/svg" width="280" height="72" viewBox="0 0 280 72" role="img" aria-label="HATECO HHIT">
+  <!-- Nhóm chữ HATECO nghiêng, nét mảnh hơn -->
+  <g transform="translate(12, 2) skewX(-13)">
+    <text x="0" y="42" font-family="Arial, Helvetica, sans-serif" font-weight="600" font-size="42" fill="#1A1951" letter-spacing="1.5">HAT</text>
+    
+    <!-- Chữ E cách điệu: 5 dải bằng nhau (tổng cao 30px từ y=12 đến y=42), rộng 26px bằng chữ T -->
+    <rect x="96" y="12" width="26" height="6" fill="#1A1951"/>
+    <rect x="96" y="18" width="26" height="6" fill="#FFFFFF"/>
+    <rect x="96" y="24" width="26" height="6" fill="#E82228"/>
+    <rect x="96" y="30" width="26" height="6" fill="#FFFFFF"/>
+    <rect x="96" y="36" width="26" height="6" fill="#1A1951"/>
+    
+    <text x="132" y="42" font-family="Arial, Helvetica, sans-serif" font-weight="600" font-size="42" fill="#1A1951" letter-spacing="1.5">CO</text>
   </g>
+
+  <!-- Chữ HHIT đứng thẳng, nét mảnh, căn dưới chữ O -->
+  <text x="175" y="61" font-family="Arial, Helvetica, sans-serif" font-weight="600" font-size="14" fill="#E82228" letter-spacing="1.5">HHIT</text>
 </svg>`;
 
 function getHhitLogoPngBase64() {
