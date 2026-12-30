@@ -839,6 +839,23 @@
 
     <!-- Tab phụ 2: Đối chiếu lệch IFS -->
     <div id="frPaneDiff" class="hidden">
+      <div class="role-operator" style="margin-bottom:10px;">
+        <button type="button" class="nav-link-btn" style="width:auto; margin:0; background:#1d4ed8; color:#fff; border-color:#1d4ed8;" onclick="openReservePanel()">Reserve trên IFS</button>
+        <div id="rsvPanel" class="hidden" style="margin-top:10px;">
+          <div id="rsvWarn" style="color:#b45309; font-size:12.5px; margin-bottom:8px;"></div>
+          <div class="fr-table-wrap">
+            <table class="fr-diff-tbl">
+              <thead><tr><th>Chọn</th><th>Phương tiện</th><th>WT cần reserve</th><th style="text-align:right;">Chênh lệch</th><th>Số lượng reserve</th></tr></thead>
+              <tbody id="rsvBody"></tbody>
+            </table>
+          </div>
+          <div style="margin-top:8px; display:flex; gap:8px;">
+            <button type="button" class="nav-link-btn" style="width:auto; margin:0;" onclick="sendReserve()">Xác nhận reserve</button>
+            <button type="button" class="nav-link-btn" style="width:auto; margin:0;" onclick="document.getElementById('rsvPanel').classList.add('hidden')">Đóng</button>
+          </div>
+        </div>
+        <pre id="rsvLog" class="hidden" style="margin-top:10px; max-height:220px; overflow:auto; white-space:pre-wrap; background:#0f172a; color:#e2e8f0; padding:10px; border-radius:8px; font-size:12px;"></pre>
+      </div>
       <div class="fr-table-wrap">
         <table class="fr-diff-tbl">
           <thead>
@@ -2728,11 +2745,101 @@
     applyRoleAccess();
   });
 
-  async function ifsApi(action) {
+  let RSV_ROWS = [];
+
+  function rsvEsc(t) {
+    return String(t).replace(/[&<>"]/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[ch]));
+  }
+
+  function openReservePanel() {
+    if (!FR_DATA) { alert("Chưa có dữ liệu báo cáo."); return; }
+    // rows không chứa máy phát điện, nên lọc theo rows để loại 2 máy phát
+    const vehicles = new Set(FR_DATA.rows.map(r => r.name));
+    const diffs = (FR_DATA.diffs || []).filter(r => vehicles.has(r.name));
+    const wtsOf = r => String(r.wt || "").split(/[;,\s]+/)
+      .map(w => (w.match(/^(?:WT)?(\d+)$/i) || [])[1]).filter(Boolean).map(Number);
+    RSV_ROWS = diffs.filter(r => Number(r.diffAL) > 0).map(r => ({ name: r.name, diff: Number(r.diffAL), wts: wtsOf(r) }))
+      .filter(r => r.wts.length);
+
+    const over = diffs.filter(r => Number(r.diffAL) < 0).map(r => `${r.name} (${frFmt(r.diffAL)})`);
+    const noWt = diffs.filter(r => Number(r.diffAL) > 0 && !wtsOf(r).length).map(r => r.name);
+    document.getElementById("rsvWarn").innerHTML =
+      (over.length ? `⚠️ Lệch âm, có thể IFS đã xuất thừa, không reserve: ${rsvEsc(over.join(", "))}<br>` : "") +
+      (noWt.length ? `⚠️ Lệch dương nhưng không có mã WT hợp lệ: ${rsvEsc(noWt.join(", "))}` : "");
+
+    document.getElementById("rsvBody").innerHTML = RSV_ROWS.map((r, i) => {
+      const many = r.wts.length > 1;
+      const options = (many ? '<option value="">-- Chọn WT --</option>' : "") +
+        r.wts.map(w => `<option value="${w}">WT${w}</option>`).join("");
+      return `<tr>
+        <td><input type="checkbox" id="rsvChk${i}" ${many ? "" : "checked"}></td>
+        <td>${rsvEsc(r.name)}</td>
+        <td><select id="rsvWt${i}" onchange="document.getElementById('rsvChk${i}').checked = !!this.value">${options}</select></td>
+        <td style="text-align:right;">${frFmt(r.diff)}</td>
+        <td><input type="number" id="rsvQty${i}" value="${r.diff}" min="0.01" max="${r.diff}" step="0.01" style="width:100px;"></td>
+      </tr>`;
+    }).join("") || '<tr><td colspan="5">Không có dòng nào cần reserve.</td></tr>';
+    document.getElementById("rsvPanel").classList.remove("hidden");
+  }
+
+  function rsvPrint(msg, type = "info") {
+    const box = document.getElementById("rsvLog");
+    box.classList.remove("hidden");
+    box.textContent += msg + "\n";
+    box.scrollTop = box.scrollHeight;
+    appendLog(msg, type);
+  }
+
+  async function sendReserve() {
+    const items = [];
+    for (let i = 0; i < RSV_ROWS.length; i++) {
+      if (!document.getElementById("rsvChk" + i).checked) continue;
+      const r = RSV_ROWS[i];
+      const taskSeq = Number(document.getElementById("rsvWt" + i).value);
+      const qty = Number(document.getElementById("rsvQty" + i).value);
+      if (!taskSeq || !(qty > 0) || qty > r.diff + 0.01) {
+        alert(`${r.name}: hãy chọn WT và nhập số lượng từ 0 đến ${r.diff}.`);
+        return;
+      }
+      items.push({ name: r.name, taskSeq: taskSeq, qty: qty, diffQty: r.diff, allTaskSeqs: r.wts, partNo: "G-1109001" });
+    }
+    if (!items.length) { alert("Chưa chọn dòng nào."); return; }
+    const total = Math.round(items.reduce((s, it) => s + it.qty, 0) * 100) / 100;
+    if (!confirm(`Reserve trên IFS cho ${items.length} WT, tối đa ${total} lít?`)) return;
+
+    document.getElementById("rsvPanel").classList.add("hidden");
+    document.getElementById("rsvLog").textContent = "";
+    setAllButtonsDisabled(true);
+    try {
+      const id = (await ifsApi("request_reserve", { items: items })).requestId;
+      rsvPrint("Đã gửi yêu cầu, đang chờ app Python nhận (tối đa khoảng 30 giây)...");
+      let shown = 0;
+      const deadline = Date.now() + 900000;
+      while (Date.now() < deadline) {
+        await new Promise(r => setTimeout(r, 4000));
+        let st;
+        try { st = await ifsApi("reserve_status", { requestId: id }); }
+        catch (e) { continue; }  // lỗi mạng tạm thời: hỏi lại
+        const fresh = Math.min(st.total - shown, st.logs.length);
+        if (fresh > 0) st.logs.slice(-fresh).forEach(line => rsvPrint(line));
+        shown = st.total || shown;
+        if (st.state === "done") { rsvPrint((st.ok ? "✅ " : "⚠️ ") + st.message, st.ok ? "ok" : "err"); return; }
+        if (st.state === "expired") { rsvPrint("❌ App Python không nhận yêu cầu. Kiểm tra máy trạm rồi gửi lại.", "err"); return; }
+        if (st.state === "unknown") { rsvPrint("⚠️ Mất trạng thái yêu cầu. Kiểm tra log app Python và IFS.", "err"); return; }
+      }
+      rsvPrint("⚠️ Quá 15 phút chưa xong. Kiểm tra log app Python và IFS.", "err");
+    } catch (err) {
+      rsvPrint("❌ " + err.message, "err");
+    } finally {
+      setAllButtonsDisabled(false);
+    }
+  }
+
+  async function ifsApi(action, extra = {}) {
     const resp = await fetch(GAS_WEBAPP_URL, {
       method: "POST",
       headers: { "Content-Type": "text/plain;charset=utf-8" },
-      body: JSON.stringify({ action: action, token: GAS_API_TOKEN })
+      body: JSON.stringify(Object.assign({ action: action, token: GAS_API_TOKEN }, extra))
     });
     const data = await resp.json();
     if (!data.success) throw new Error(data.message);
