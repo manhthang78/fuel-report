@@ -1293,7 +1293,7 @@
   function renderFrGrid() {
     const rows = getFrFilteredRows();
     const col3Label = (FR_DATA.woHeader || 'WT').replace(/;/g, ';<br>');
-    let headHtml = `<tr><th class="fr-sc1"></th><th class="fr-sc2">Phương tiện</th><th class="fr-sc3">${col3Label}</th><th class="fr-sc4">Ngày</th>`;
+    let headHtml = `<tr><th class="fr-sc1">STT</th><th class="fr-sc2">Phương tiện</th><th class="fr-sc3">${col3Label}</th><th class="fr-sc4">Ngày</th>`;
 
     const customHeaders = Array.isArray(FR_DATA.dayHeaders) ? FR_DATA.dayHeaders : [];
     const customWeekends = Array.isArray(FR_DATA.dayWeekends) ? FR_DATA.dayWeekends : [];
@@ -1310,8 +1310,8 @@
     const totals = Array.isArray(FR_DATA.dailyTotals) ? FR_DATA.dailyTotals : [];
     const totalDaySum = totals.reduce((acc, v) => acc + (Number(v) || 0), 0);
     let totalRowHtml = '<tr style="background:#f1f5f9; font-weight:700;">' +
-      '<th class="fr-sc1" style="background:#f1f5f9 !important;">STT</th>' +
-      '<th class="fr-sc2" style="background:#f1f5f9 !important; text-align:left !important;">Tổng</th>' +
+      '<th class="fr-sc1" style="background:#f1f5f9 !important;"></th>' +
+      '<th class="fr-sc2" style="background:#f1f5f9 !important; text-align:left !important;"></th>' +
       '<th class="fr-sc3" style="background:#f1f5f9 !important;"></th>' +
       `<th class="fr-sc4" style="background:#f1f5f9 !important; text-align:right !important;">${totalDaySum > 0 ? frFmt(totalDaySum) : ""}</th>`;
     for (let d = 0; d < FR_DATA.daysInMonth; d++) {
@@ -1836,7 +1836,7 @@
     h += `</tr>`;
     thead.innerHTML = h;
 
-    let b = `<tr class="total-row"><td class="c-stt">STT</td><td class="c-veh">TỔNG NGÀY</td><td class="c-lbl"></td>`;
+    let b = `<tr class="total-row"><td class="c-stt"></td><td class="c-veh"></td><td class="c-lbl"></td>`;
     activeColIndices.forEach(i => {
       b += `<td>${totals[i] || ""}</td>`;
     });
@@ -2303,7 +2303,7 @@
       });
 
       const crTot = ws2.getRow(16);
-      crTot.values = ["", "TỔNG NGÀY", "Lít", ...activeConsCols.map(i => consTotals[i] || "")];
+      crTot.values = ["", "", "Lít", ...activeConsCols.map(i => consTotals[i] || "")];
       crTot.eachCell((cell, colNumber) => {
         cell.font = { name: "Arial", size: 9, bold: true, color: { argb: "FF166534" } };
         cell.fill = { type: "pattern", pattern: "solid", fgColor: { argb: "FFDCFCE7" } };
@@ -2520,7 +2520,7 @@
               ${activeConsCols.map(i => `<th style="background:#0f4c81;color:#fff;">${consDates[i] || ""}</th>`).join("")}
             </tr>
             <tr>
-              <td colspan="2" style="background:#dcfce7;font-weight:700;color:#166534;">TỔNG NGÀY</td>
+              <td colspan="2" style="background:#dcfce7;font-weight:700;color:#166534;"></td>
               <td style="text-align:center;background:#dcfce7;font-weight:700;color:#166534;">Lít</td>
               ${activeConsCols.map(i => `<td style="text-align:right;background:#dcfce7;font-weight:700;color:#166534;">${consTotals[i] || ""}</td>`).join("")}
             </tr>
