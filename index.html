@@ -2255,6 +2255,13 @@
         if (colNumber >= 4) cell.numFmt = "#,##0";
         cell.alignment = { horizontal: colNumber === 2 ? "left" : "right", vertical: "middle" };
       });
+      // Merge 3 cột đầu (STT, Phương tiện, WT) dòng 15-16 và căn giữa
+      ws1.mergeCells("A15:A16");
+      ws1.mergeCells("B15:B16");
+      ws1.mergeCells("C15:C16");
+      ["A15", "B15", "C15"].forEach(addr => {
+        ws1.getCell(addr).alignment = { horizontal: "center", vertical: "middle", wrapText: true };
+      });
 
       (FR_DATA.rows || []).forEach((r, idx) => {
         const row = ws1.getRow(17 + idx);
@@ -2308,13 +2315,20 @@
       });
 
       const crTot = ws2.getRow(16);
-      crTot.values = ["", "", "Lít", ...activeConsCols.map(i => consTotals[i] || "")];
+      crTot.values = ["", "", "", ...activeConsCols.map(i => consTotals[i] || "")];
       crTot.eachCell((cell, colNumber) => {
         cell.font = { name: "Arial", size: 9, bold: true, color: { argb: "FF166534" } };
         cell.fill = { type: "pattern", pattern: "solid", fgColor: { argb: "FFDCFCE7" } };
         cell.alignment = { horizontal: colNumber === 2 ? "left" : "right", vertical: "middle" };
         cell.border = borderThin;
       });
+      // Merge 3 cột đầu (STT, Phương tiện, Chỉ số) dòng 15-16 và căn giữa
+       ws2.mergeCells("A15:A16");
+       ws2.mergeCells("B15:B16");
+       ws2.mergeCells("C15:C16");
+       ["A15", "B15", "C15"].forEach(addr => {
+       ws2.getCell(addr).alignment = { horizontal: "center", vertical: "middle", wrapText: true };
+     });
 
       filteredConsRows.forEach((r, idx) => {
         const lbl = String(r[2] || "").trim().toLowerCase();
@@ -2348,7 +2362,7 @@
         ws3.addImage(pieId, { tl: { col: 8.4, row: 6.2 }, ext: { width: 400, height: 260 } });
 
         const gHead = ws3.getRow(21);
-        gHead.values = ["Nhóm", "Mô tả", ...(summaryData.months || []), "Tổng năm"];
+        gHead.values = ["Sr No", "Equipment Category", ...(summaryData.months || []), "Tổng năm"];
         gHead.height = 22;
         gHead.eachCell((cell) => {
           cell.font = { name: "Arial", size: 9, bold: true, color: { argb: "FFFFFFFF" } };
@@ -2366,7 +2380,7 @@
           });
           const gSum = mArr.reduce((a, b) => a + b, 0);
           const row = ws3.getRow(22 + idx);
-          row.values = [g, grpLabels[g] || g, ...mArr, gSum];
+          row.values = [idx + 1, grpLabels[g] || g, ...mArr, gSum];
           row.eachCell((cell, colNumber) => {
             cell.font = { name: "Arial", size: 9, color: { argb: "FF1E293B" } };
             cell.border = borderThin;
@@ -2376,13 +2390,13 @@
         });
 
         const tRow = ws3.getRow(22 + grpOrder.length);
-        tRow.values = ["TỔNG", "Tổng cộng (Lít)", ...charts.monthTotals, charts.grandTotal];
+        tRow.values = ["", `Total (${summaryData.year})`, ...charts.monthTotals, charts.grandTotal];
         tRow.eachCell((cell, colNumber) => {
           cell.font = { name: "Arial", size: 9, bold: true, color: { argb: "FF0F4C81" } };
           cell.fill = { type: "pattern", pattern: "solid", fgColor: { argb: "FFF1F5F9" } };
           cell.border = borderThin;
           if (colNumber >= 3) { cell.numFmt = "#,##0"; cell.alignment = { horizontal: "right", vertical: "middle" }; }
-          else cell.alignment = { horizontal: "center", vertical: "middle" };
+          else cell.alignment = { horizontal: colNumber === 1 ? "center" : "left", vertical: "middle" };
         });
 
         ws3.getColumn(1).width = 9;
@@ -2563,14 +2577,14 @@
         const charts = renderDashboardChartsPng(summaryData);
         const grpOrder = summaryData.groupOrder || ["TT","RTG","RS+EH","Other","EG","FL"];
         const grpLabels = summaryData.groupLabels || {};
-        const grpRowsHtml = grpOrder.map(g => {
+        const grpRowsHtml = grpOrder.map((g, idx) => {
           const mArr = new Array(12).fill(0);
           (summaryData.vehicles || []).filter(v => v.group === g).forEach(v => {
             (v.months || []).forEach((val, m) => mArr[m] += Number(val) || 0);
           });
           const gSum = mArr.reduce((a, b) => a + b, 0);
           return `<tr>
-            <td style="text-align:center;font-weight:700;">${g}</td>
+            <td style="text-align:center;font-weight:700;">${idx + 1}</td>
             <td style="text-align:left;">${grpLabels[g] || g}</td>
             ${mArr.map(v => `<td style="text-align:right;">${v > 0 ? frFmt(v) : ""}</td>`).join("")}
             <td style="text-align:right;font-weight:700;color:#0f4c81;">${gSum > 0 ? frFmt(gSum) : ""}</td>
@@ -2587,8 +2601,8 @@
           <table>
             <thead>
               <tr>
-                <th style="width:42px;background:#0f4c81;color:#fff;">Nhóm</th>
-                <th style="width:190px;background:#0f4c81;color:#fff;">Mô tả</th>
+                <th style="width:42px;background:#0f4c81;color:#fff;">Sr No</th>
+                <th style="width:190px;background:#0f4c81;color:#fff;">Equipment Category</th>
                 ${(summaryData.months || []).map(m => `<th style="background:#0f4c81;color:#fff;">${m}</th>`).join("")}
                 <th style="width:58px;background:#0f4c81;color:#fff;">Tổng năm</th>
               </tr>
@@ -2596,8 +2610,7 @@
             <tbody>
               ${grpRowsHtml}
               <tr style="background:#f1f5f9;font-weight:700;color:#0f4c81;">
-                <td style="text-align:center;">TỔNG</td>
-                <td style="text-align:left;">Tổng cộng (Lít)</td>
+                <td colspan="2" style="text-align:left;padding-left:6px;">Total (${summaryData.year})</td>
                 ${charts.monthTotals.map(v => `<td style="text-align:right;">${v > 0 ? frFmt(v) : ""}</td>`).join("")}
                 <td style="text-align:right;">${frFmt(charts.grandTotal)}</td>
               </tr>
