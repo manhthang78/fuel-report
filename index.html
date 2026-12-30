@@ -2223,7 +2223,7 @@
 
       const customHeaders = Array.isArray(FR_DATA.dayHeaders) ? FR_DATA.dayHeaders : [];
       const customWeekends = Array.isArray(FR_DATA.dayWeekends) ? FR_DATA.dayWeekends : [];
-      const frHeadVals = ["STT", "Phương tiện", FR_DATA.woHeader || "WT", "Tổng"];
+      const frHeadVals = ["STT", "Phương tiện", FR_DATA.woHeader || "WT", "Ngày"];
       for (let d = 1; d <= daysCount; d++) frHeadVals.push(customHeaders[d - 1] || d);
       frHeadVals.push("Thành tiền");
 
@@ -2623,7 +2623,7 @@
               <th style="width:22px;">STT</th>
               <th style="width:74px;">Phương tiện</th>
               <th style="width:54px;">${FR_DATA.woHeader || "WT"}</th>
-              <th style="width:36px;">Tổng</th>
+              <th style="width:36px;">Ngày</th>
               ${thDays}
               <th style="width:58px;">Thành tiền</th>
             </tr>
