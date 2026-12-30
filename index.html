@@ -840,7 +840,7 @@
     <!-- Tab phụ 2: Đối chiếu lệch IFS -->
     <div id="frPaneDiff" class="hidden">
       <div class="role-operator" style="margin-bottom:10px;">
-        <button type="button" class="nav-link-btn" style="width:auto; margin:0; background:#1d4ed8; color:#fff; border-color:#1d4ed8;" onclick="openReservePanel()">Reserve trên IFS</button>
+        <button type="button" class="nav-link-btn" style="width:auto; margin:0; background:#8427E2; color:#fff; border-color:#8427E2;" onclick="openReservePanel()">Reserve trên IFS</button>
         <div id="rsvPanel" class="hidden" style="margin-top:10px;">
           <div id="rsvWarn" style="color:#b45309; font-size:12.5px; margin-bottom:8px;"></div>
           <div class="fr-table-wrap">
@@ -2755,7 +2755,9 @@
     if (!FR_DATA) { alert("Chưa có dữ liệu báo cáo."); return; }
     // rows không chứa máy phát điện, nên lọc theo rows để loại 2 máy phát
     const vehicles = new Set(FR_DATA.rows.map(r => r.name));
-    const diffs = (FR_DATA.diffs || []).filter(r => vehicles.has(r.name));
+    // "Bảo dưỡng PT" luôn được cấp cùng các vật tư khác nên không reserve
+    const isExcluded = name => String(name).normalize("NFC").trim().replace(/\s+/g, " ").toLowerCase() === "bảo dưỡng pt";
+    const diffs = (FR_DATA.diffs || []).filter(r => vehicles.has(r.name) && !isExcluded(r.name));
     const wtsOf = r => String(r.wt || "").split(/[;,\s]+/)
       .map(w => (w.match(/^(?:WT)?(\d+)$/i) || [])[1]).filter(Boolean).map(Number);
     RSV_ROWS = diffs.filter(r => Number(r.diffAL) > 0).map(r => ({ name: r.name, diff: Number(r.diffAL), wts: wtsOf(r) }))
