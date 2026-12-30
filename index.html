@@ -1918,10 +1918,18 @@
   }
 
   // ===== TẠO ẢNH LOGO HATECO HHIT (PNG Base64) CHO EXCEL & PDF =====
-const HHIT_LOGO_SVG = `<svg xmlns="http://www.w3.org/2000/svg" width="260" height="72" viewBox="0 0 260 72">
-  <g transform="translate(8,4) skewX(-12)">
-    <text x="0" y="42" font-family="Arial, sans-serif" font-weight="900" font-size="40" fill="#1A1951" letter-spacing="1">HAT<tspan fill="#E82228">≡</tspan>CO</text>
-    <text x="150" y="60" font-family="Arial, sans-serif" font-weight="800" font-size="14" fill="#E82228" letter-spacing="1.5">HHIT</text>
+// ===== 1. LOGO HATECO HHIT CHUẨN (5 DẢI XANH - TRẮNG - ĐỎ - TRẮNG - XANH BẰNG NHAU) =====
+const HHIT_LOGO_SVG = `<svg xmlns="http://www.w3.org/2000/svg" width="280" height="72" viewBox="0 0 280 72">
+  <g transform="translate(8,2) skewX(-13)">
+    <text x="0" y="42" font-family="Arial, Helvetica, sans-serif" font-weight="900" font-size="42" fill="#1A1951" letter-spacing="1.5">HAT</text>
+    <!-- Chữ E cách điệu: 5 dải bằng nhau (mỗi dải cao 6px -> tổng 30px, từ y=12 đến y=42) -->
+    <rect x="97" y="12" width="38" height="6" fill="#1A1951"/>
+    <rect x="97" y="18" width="38" height="6" fill="#FFFFFF"/>
+    <rect x="97" y="24" width="38" height="6" fill="#E82228"/>
+    <rect x="97" y="30" width="38" height="6" fill="#FFFFFF"/>
+    <rect x="97" y="36" width="38" height="6" fill="#1A1951"/>
+    <text x="143" y="42" font-family="Arial, Helvetica, sans-serif" font-weight="900" font-size="42" fill="#1A1951" letter-spacing="1.5">CO</text>
+    <text x="176" y="61" font-family="Arial, Helvetica, sans-serif" font-weight="800" font-size="14" fill="#E82228" letter-spacing="1.8">HHIT</text>
   </g>
 </svg>`;
 
@@ -1930,7 +1938,7 @@ function getHhitLogoPngBase64() {
     const img = new Image();
     img.onload = () => {
       const c = document.createElement("canvas");
-      c.width = 260; c.height = 72;
+      c.width = 280; c.height = 72;
       c.getContext("2d").drawImage(img, 0, 0);
       resolve(c.toDataURL("image/png"));
     };
@@ -1938,7 +1946,7 @@ function getHhitLogoPngBase64() {
   });
 }
 
-// ===== 1. XUẤT EXCEL (.XLSX) CÓ LOGO, TIÊU ĐỀ, THẺ KPI & ĐỊNH DẠNG BẢNG =====
+// ===== 2. XUẤT EXCEL (.XLSX) =====
 async function exportCombinedReportExcel() {
   if (typeof ExcelJS === "undefined") {
     alert("Thư viện ExcelJS chưa tải xong. Vui lòng kiểm tra kết nối mạng!");
@@ -1972,24 +1980,20 @@ async function exportCombinedReportExcel() {
     };
 
     const drawHeaderAndKpi = (ws, titleText, totalCols) => {
-      // Chèn Logo
-      ws.addImage(logoId, { tl: { col: 0.2, row: 0.2 }, ext: { width: 170, height: 47 } });
+      ws.addImage(logoId, { tl: { col: 0.2, row: 0.15 }, ext: { width: 185, height: 48 } });
 
-      // Dòng 1: Tên công ty
       ws.mergeCells(1, 5, 1, totalCols);
       const c1 = ws.getCell(1, 5);
       c1.value = "CÔNG TY CẢNG CONTAINER QUỐC TẾ HATECO HẢI PHÒNG";
       c1.font = { name: "Arial", size: 13, bold: true, color: { argb: "FF1A1951" } };
       c1.alignment = { vertical: "middle", horizontal: "left" };
 
-      // Dòng 2: Địa chỉ
       ws.mergeCells(2, 5, 2, totalCols);
       const c2 = ws.getCell(2, 5);
       c2.value = "Bến số 5, số 6 khu bến cảng Lạch Huyện, thị trấn Cát Hải, huyện Cát Hải, TP. Hải Phòng, Việt Nam";
       c2.font = { name: "Arial", size: 9.5, italic: true, color: { argb: "FF475569" } };
       c2.alignment = { vertical: "middle", horizontal: "left" };
 
-      // Dòng 4: Tiêu đề báo cáo
       ws.mergeCells(4, 1, 4, totalCols);
       const c4 = ws.getCell(4, 1);
       c4.value = titleText;
@@ -2002,7 +2006,6 @@ async function exportCombinedReportExcel() {
       c5.font = { name: "Arial", size: 10.5, bold: true, color: { argb: "FF334155" } };
       c5.alignment = { vertical: "middle", horizontal: "center" };
 
-      // Vẽ 2 hàng Thẻ KPI (Dòng 7-8: Trạm nhiên liệu | Dòng 10-11: Máy phát điện)
       const kpi = FR_DATA.kpi || {};
       const gen = kpi.gen || {};
       const drawKpiRow = (startRow, groupTitle, cards) => {
@@ -2014,7 +2017,7 @@ async function exportCombinedReportExcel() {
         const span = Math.max(2, Math.floor(Math.min(totalCols, 16) / 4));
         cards.forEach((card, i) => {
           const cStart = 1 + i * span;
-          const cEnd = (i === 3) ? cStart + span - 1 : cStart + span - 1;
+          const cEnd = cStart + span - 1;
           ws.mergeCells(startRow + 1, cStart, startRow + 1, cEnd);
           const lblCell = ws.getCell(startRow + 1, cStart);
           lblCell.value = card.label;
@@ -2049,9 +2052,9 @@ async function exportCombinedReportExcel() {
       ]);
     };
 
-    // --- SHEET 1: BÁO CÁO XUẤT NHẬP NHIÊN LIỆU ---
+    // --- SHEET 1: BÁO CÁO XUẤT NHẬP NHIÊN LIỆU (ĐÃ BỎ CỘT XUẤT IFS & LỆCH) ---
     const daysCount = FR_DATA.daysInMonth;
-    const totalCols1 = 4 + daysCount + 4;
+    const totalCols1 = 4 + daysCount + 1; // STT, Phương tiện, WT, Tổng, [Ngày...], Thành tiền
     const ws1 = wb.addWorksheet("Báo cáo nhiên liệu", { views: [{ showGridLines: true }] });
     drawHeaderAndKpi(ws1, "BÁO CÁO XUẤT NHẬP NHIÊN LIỆU", totalCols1);
 
@@ -2060,7 +2063,7 @@ async function exportCombinedReportExcel() {
     const customWeekends = Array.isArray(FR_DATA.dayWeekends) ? FR_DATA.dayWeekends : [];
     const frHeadVals = ["STT", "Phương tiện", FR_DATA.woHeader || "WT", "Tổng"];
     for (let d = 1; d <= daysCount; d++) frHeadVals.push(customHeaders[d - 1] || d);
-    frHeadVals.push("Thành tiền", "Xuất IFS", "Chênh lệch", "Transaction ID");
+    frHeadVals.push("Thành tiền");
 
     const rHead = ws1.getRow(headRowIdx);
     rHead.values = frHeadVals;
@@ -2074,13 +2077,12 @@ async function exportCombinedReportExcel() {
       cell.border = borderThin;
     });
 
-    // Dòng Tổng
     const totals = Array.isArray(FR_DATA.dailyTotals) ? FR_DATA.dailyTotals : [];
     const totalDaySum = totals.reduce((a, v) => a + (Number(v) || 0), 0);
     const totalCostAJ = Number(FR_DATA.totalCostAJ) || (FR_DATA.rows || []).reduce((a, r) => a + (Number(r.costAJ) || 0), 0);
     const sumRowVals = ["", "Tổng", "", totalDaySum || ""];
     for (let d = 0; d < daysCount; d++) sumRowVals.push(Number(totals[d]) || "");
-    sumRowVals.push(totalCostAJ || "", "", "", "");
+    sumRowVals.push(totalCostAJ || "");
 
     const rSum = ws1.getRow(headRowIdx + 1);
     rSum.values = sumRowVals;
@@ -2092,39 +2094,33 @@ async function exportCombinedReportExcel() {
       cell.alignment = { horizontal: colNumber === 2 ? "left" : "right", vertical: "middle" };
     });
 
-    // Dữ liệu chi tiết
     (FR_DATA.rows || []).forEach((r, idx) => {
-      const rowVals = [idx + 1, r.name, r.wt, r.totalD === "" ? "" : Number(r.totalD)];
+      const wtFormatted = String(r.wt || "").replace(/;/g, ";\n");
+      const rowVals = [idx + 1, r.name, wtFormatted, r.totalD === "" ? "" : Number(r.totalD)];
       (r.days || []).forEach(v => rowVals.push(v === "" ? "" : Number(v)));
-      rowVals.push(r.costAJ ? Number(r.costAJ) : "", r.ifsQtyAK === "" ? "" : Number(r.ifsQtyAK), r.diffAL === "" ? "" : Number(r.diffAL), r.txIdsAM || "");
+      rowVals.push(r.costAJ ? Number(r.costAJ) : "");
 
       const row = ws1.getRow(headRowIdx + 2 + idx);
       row.values = rowVals;
       row.eachCell({ includeEmpty: true }, (cell, colNumber) => {
         cell.font = { name: "Arial", size: 9, color: { argb: "FF1E293B" } };
         cell.border = borderThin;
-        if (colNumber === 1 || colNumber === 3) cell.alignment = { horizontal: "center", vertical: "middle" };
-        else if (colNumber === 2 || colNumber === totalCols1) cell.alignment = { horizontal: "left", vertical: "middle" };
+        if (colNumber === 1) cell.alignment = { horizontal: "center", vertical: "middle" };
+        else if (colNumber === 3) cell.alignment = { horizontal: "center", vertical: "middle", wrapText: true };
+        else if (colNumber === 2) cell.alignment = { horizontal: "left", vertical: "middle" };
         else {
           cell.alignment = { horizontal: "right", vertical: "middle" };
           cell.numFmt = "#,##0";
-        }
-        if (r.isDiff && (colNumber === totalCols1 - 2 || colNumber === totalCols1 - 1)) {
-          cell.fill = { type: "pattern", pattern: "solid", fgColor: { argb: "FFFFF7ED" } };
-          cell.font = { name: "Arial", size: 9, bold: true, color: { argb: "FFC2410C" } };
         }
       });
     });
 
     ws1.getColumn(1).width = 5;
     ws1.getColumn(2).width = 16;
-    ws1.getColumn(3).width = 13;
+    ws1.getColumn(3).width = 11.5; // Vừa với tiêu đề WO9218;9354, WT dài tự xuống dòng
     ws1.getColumn(4).width = 9;
     for (let c = 5; c < 5 + daysCount; c++) ws1.getColumn(c).width = 6;
     ws1.getColumn(5 + daysCount).width = 14;
-    ws1.getColumn(6 + daysCount).width = 9;
-    ws1.getColumn(7 + daysCount).width = 10;
-    ws1.getColumn(8 + daysCount).width = 22;
 
     // --- SHEET 2: TIÊU THỤ NHIÊN LIỆU ---
     const consDates = Array.isArray(consRawData.dates) ? consRawData.dates : [];
@@ -2207,7 +2203,7 @@ async function exportCombinedReportExcel() {
   }
 }
 
-// ===== 2. XUẤT PDF (.PDF) CHUẨN A4 NGANG CÓ LOGO, TIÊU ĐỀ, THẺ KPI & BẢNG ĐẸP =====
+// ===== 3. XUẤT PDF (.PDF) CHUẨN A4 NGANG =====
 async function exportCombinedReportPDF() {
   if (!FR_DATA) await loadFuelReportData();
   if (!FR_DATA) {
@@ -2244,32 +2240,34 @@ async function exportCombinedReportPDF() {
     <tr>
       <td style="text-align:center;">${i + 1}</td>
       <td style="text-align:left;font-weight:600;">${r.name}</td>
-      <td style="text-align:center;font-size:7px;">${r.wt}</td>
+      <td class="wt-col">${String(r.wt || "").replace(/;/g, ";<br>")}</td>
       <td style="text-align:right;font-weight:700;color:#1e3a8a;">${frFmt(r.totalD)}</td>
       ${(r.days || []).map(v => `<td style="text-align:right;">${v === "" ? "" : frFmt(v)}</td>`).join("")}
       <td style="text-align:right;">${r.costAJ ? frFmtMoney(r.costAJ) : ""}</td>
-      <td style="text-align:right;${r.isDiff ? "background:#fff7ed;color:#c2410c;font-weight:700;" : ""}">${r.ifsQtyAK === "" ? "" : frFmt(r.ifsQtyAK)}</td>
-      <td style="text-align:right;${r.isDiff ? "background:#fff7ed;color:#c2410c;font-weight:700;" : ""}">${r.diffAL === "" ? "" : frFmt(r.diffAL)}</td>
     </tr>`).join("");
 
   const win = window.open("", "_blank");
   win.document.write(`<!DOCTYPE html><html lang="vi"><head><meta charset="UTF-8">
     <title>Báo cáo Nhiên liệu HHIT T${FR_DATA.monthNum}-${FR_DATA.year}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
       @page { size: A4 landscape; margin: 8mm; }
       * { box-sizing: border-box; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
-      body { font-family: Arial, sans-serif; margin: 0; color: #0f172a; }
+      body { font-family: 'Be Vietnam Pro', 'Segoe UI', Roboto, Arial, sans-serif; margin: 0; color: #0f172a; }
       .hdr { display:flex; align-items:center; justify-content:center; gap:18px; border-bottom:2px solid #1A1951; padding-bottom:6px; margin-bottom:8px; }
-      .co-name { font-size:15px; font-weight:800; color:#1A1951; }
+      .co-name { font-size:15px; font-weight:800; color:#1A1951; font-family: 'Be Vietnam Pro', 'Segoe UI', Roboto, Arial, sans-serif; letter-spacing:0.2px; }
       .co-addr { font-size:9.5px; color:#475569; margin-top:2px; }
       .title { text-align:center; margin:6px 0 8px; }
-      .title h2 { margin:0; font-size:14px; }
+      .title h2 { margin:0; font-size:14px; font-weight:800; }
       .title div { font-size:11px; font-weight:700; color:#334155; }
       .kpi-lbl { font-size:9px; font-weight:700; color:#334155; margin:4px 0 3px; text-transform:uppercase; }
       .kpi-row { display:flex; gap:8px; margin-bottom:6px; }
-      table { width:100%; border-collapse:collapse; font-size:7.5px; margin-top:6px; }
-      th, td { border:1px solid #cbd5e1; padding:2.5px 3px; }
+      table { width:100%; border-collapse:collapse; font-size:7.5px; margin-top:6px; table-layout: fixed; }
+      th, td { border:1px solid #cbd5e1; padding:2.5px 2.5px; }
       th { background:#e9eef6; text-align:center; font-weight:700; }
+      .wt-col { text-align:center; font-size:6.8px; line-height:1.25; white-space:normal; word-break:break-word; }
     </style>
   </head><body>
     <div class="hdr">
@@ -2300,26 +2298,25 @@ async function exportCombinedReportPDF() {
     <table>
       <thead>
         <tr>
-          <th style="width:20px;">STT</th>
-          <th style="width:72px;">Phương tiện</th>
-          <th style="width:52px;">${FR_DATA.woHeader || "WT"}</th>
+          <th style="width:22px;">STT</th>
+          <th style="width:74px;">Phương tiện</th>
+          <th style="width:54px;">${FR_DATA.woHeader || "WT"}</th>
           <th style="width:36px;">Tổng</th>
           ${thDays}
-          <th style="width:56px;">Thành tiền</th>
-          <th style="width:34px;">Xuất IFS</th>
-          <th style="width:32px;">Lệch</th>
+          <th style="width:58px;">Thành tiền</th>
         </tr>
         <tr>
           <td colspan="3" style="background:#f1f5f9;font-weight:700;">Tổng</td>
           <td style="text-align:right;font-weight:700;color:#0f4c81;background:#f1f5f9;">${totalDaySum > 0 ? frFmt(totalDaySum) : ""}</td>
           ${tdTotals}
           <td style="text-align:right;font-weight:700;color:#0f4c81;background:#f1f5f9;">${totalCostAJ > 0 ? frFmtMoney(totalCostAJ) : ""}</td>
-          <td colspan="2" style="background:#f1f5f9;"></td>
         </tr>
       </thead>
       <tbody>${rowsHtml}</tbody>
     </table>
-    <script>window.onload = () => { setTimeout(() => { window.print(); }, 300); };<\/script>
+    <script>
+      document.fonts.ready.then(() => { setTimeout(() => { window.print(); }, 250); });
+    <\/script>
   </body></html>`);
   win.document.close();
 }
