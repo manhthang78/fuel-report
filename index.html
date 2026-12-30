@@ -2531,14 +2531,12 @@
         <table>
           <thead>
             <tr>
-              <th style="width:22px;background:#0f4c81;color:#fff;">STT</th>
-              <th style="width:68px;background:#0f4c81;color:#fff;">Phương tiện</th>
-              <th style="width:32px;background:#0f4c81;color:#fff;">Chỉ số</th>
+              <th rowspan="2" style="width:22px;background:#0f4c81;color:#fff;text-align:center;vertical-align:middle;">STT</th>
+              <th rowspan="2" style="width:68px;background:#0f4c81;color:#fff;text-align:center;vertical-align:middle;">Phương tiện</th>
+              <th rowspan="2" style="width:32px;background:#0f4c81;color:#fff;text-align:center;vertical-align:middle;">Chỉ số</th>
               ${activeConsCols.map(i => `<th style="background:#0f4c81;color:#fff;">${consDates[i] || ""}</th>`).join("")}
             </tr>
             <tr>
-              <td colspan="2" style="background:#dcfce7;font-weight:700;color:#166534;"></td>
-              <td style="text-align:center;background:#dcfce7;font-weight:700;color:#166534;">Lít</td>
               ${activeConsCols.map(i => `<td style="text-align:right;background:#dcfce7;font-weight:700;color:#166534;">${consTotals[i] || ""}</td>`).join("")}
             </tr>
           </thead>
