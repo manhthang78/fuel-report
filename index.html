@@ -5,7 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Báo cáo Nhiên liệu</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23FFFFFF'/%3E%3Cg transform='translate(12.5,0) skewX(-13)'%3E%3Cg fill='%231A1951' fill-rule='evenodd'%3E%3Cpath d='M6 14H25V21.5H13.5V26.5H6Z'/%3E%3Cpath d='M28.5 14H39.5C46 14 50 18.5 50 25.5V26.5H28.5ZM36 21H39.5C41.6 21 42.8 22.8 42.8 25.5V26.5H36Z'/%3E%3C/g%3E%3Cg fill='%23E82228'%3E%3Cpath d='M6 29H22.5V37.5H6Z'/%3E%3Cpath d='M28.5 29H49.6C48.2 34.5 44.5 37.5 39 37.5H28.5Z'/%3E%3C/g%3E%3Cg fill='%231A1951'%3E%3Cpath d='M6 40H13.5V50H6Z'/%3E%3Cpath d='M28.5 40H36V50H28.5Z'/%3E%3Cpath d='M38.5 40H46.8L54.1 50H45.8Z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E">
-  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2"></script>
   <script src="https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js"></script>
@@ -443,13 +442,12 @@
       z-index: 10;
     }
     table.fr-tbl thead tr:nth-child(2) th {
-      top: 40px; /* giá trị dự phòng trước khi JS đo thực tế */
+      top: 40px;
       z-index: 9;
       background: #f1f5f9;
     }
     thead tr:first-child .fr-sc2 { z-index: 16; background: #e9eef6 !important; }
     thead tr:nth-child(2) .fr-sc2 { z-index: 15; background: #f1f5f9 !important; }
-    /* Chỉ neo duy nhất cột Phương tiện (fr-sc2) sát lề trái */
     .fr-sc1 { background: #fff; text-align: center !important; width: 38px; min-width: 38px; max-width: 38px; }
     .fr-sc2 { position: sticky; left: 0; background: #fff; z-index: 6; text-align: left !important; width: 145px; min-width: 145px; max-width: 145px; font-weight: 600; box-shadow: 2px 0 4px rgba(15, 23, 42, 0.08); }
     .fr-sc3 {
@@ -535,7 +533,6 @@
     .cons-tbl tr.total-row td {
       position: sticky; top: 29px; background: #dcfce7; color: #166534; font-weight: 700; z-index: 9;
     }
-    /* Chỉ neo duy nhất cột Phương tiện (c-veh) sát lề trái */
     .cons-tbl .c-stt { background: #fff; text-align: center; min-width: 38px; }
     .cons-tbl .c-veh { position: sticky; left: 0; background: #fff; z-index: 6; text-align: left; font-weight: 600; min-width: 105px; box-shadow: 2px 0 4px rgba(15, 23, 42, 0.08); }
     .cons-tbl .c-lbl { background: #f8fafc; text-align: left; min-width: 58px; color: #475569; }
@@ -543,12 +540,10 @@
     .cons-tbl tr.total-row .c-veh { z-index: 15; background: #dcfce7; }
     .cons-tbl td.wt-wrap { white-space: normal !important; max-width: 130px; word-break: break-word; font-size: 10.5px; text-align: center; }
 
-    /* Đổi màu nền riêng cho từng dòng chỉ số ở Tab 3 (Lít giữ nguyên màu trắng) */
     .cons-tbl tr.row-gio td { background: #eff6ff; color: #1e3a8a; }
     .cons-tbl tr.row-km td  { background: #fefce8; color: #854d0e; }
     .cons-tbl tr.row-wt td  { background: #f3e8ff; color: #6b21a8; }
 
-    /* Đảm bảo cột Phương tiện (đang neo sticky) và cột Chỉ số đồng bộ đúng màu dòng */
     .cons-tbl tr.row-gio .c-veh, .cons-tbl tr.row-gio .c-lbl { background: #eff6ff; }
     .cons-tbl tr.row-km  .c-veh, .cons-tbl tr.row-km  .c-lbl { background: #fefce8; }
     .cons-tbl tr.row-wt  .c-veh, .cons-tbl tr.row-wt  .c-lbl { background: #f3e8ff; }
@@ -558,20 +553,20 @@
     .fr-kpi-frame .fr-kpi-grid { margin-bottom: 10px; }
     .fr-kpi-frame .fr-kpi-grid:last-child { margin-bottom: 0; }
     .nav-diff-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  background: #fff7ed;
-  border: 1px solid #fdba74;
-  border-radius: 10px;
-  padding: 6px 14px;
-  margin-left: auto;
-  cursor: pointer;
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
-}
-.nav-diff-badge:hover { background: #ffedd5; }
-.nav-diff-label { font-size: 12px; font-weight: 600; color: #9a3412; }
-.nav-diff-val { font-size: 16px; font-weight: 700; color: #c2410c; }
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #fff7ed;
+      border: 1px solid #fdba74;
+      border-radius: 10px;
+      padding: 6px 14px;
+      margin-left: auto;
+      cursor: pointer;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+    }
+    .nav-diff-badge:hover { background: #ffedd5; }
+    .nav-diff-label { font-size: 12px; font-weight: 600; color: #9a3412; }
+    .nav-diff-val { font-size: 16px; font-weight: 700; color: #c2410c; }
   </style>
 </head>
 <body>
@@ -595,24 +590,24 @@
 
   <!-- THANH TAB ĐIỀU HƯỚNG -->
   <div class="nav-bar">
-  <div class="nav-tabs">
-    <button class="nav-tab active role-operator" id="tabBtnControl" onclick="switchMainTab('control')">
-      ⚙️ Đồng bộ &amp; Lập phiếu
-    </button>
-    <button class="nav-tab" id="tabBtnReport" onclick="switchMainTab('report')">
-      📊 Báo cáo Nhiên liệu
-    </button>
-    <button class="nav-tab" id="tabBtnCons" onclick="switchMainTab('cons')">
-      📈 Tiêu thụ Nhiên liệu
-    </button>
-  </div>
+    <div class="nav-tabs">
+      <button class="nav-tab active role-operator" id="tabBtnControl" onclick="switchMainTab('control')">
+        ⚙️ Đồng bộ &amp; Lập phiếu
+      </button>
+      <button class="nav-tab" id="tabBtnReport" onclick="switchMainTab('report')">
+        📊 Báo cáo Nhiên liệu
+      </button>
+      <button class="nav-tab" id="tabBtnCons" onclick="switchMainTab('cons')">
+        📈 Tiêu thụ Nhiên liệu
+      </button>
+    </div>
 
-  <!-- THẺ SỐ DÒNG LỆCH IFS TÁCH RỜI SÁT LỀ PHẢI -->
-  <div class="nav-diff-badge role-operator" onclick="if(!document.getElementById('paneReport').classList.contains('hidden')) switchFrSubTab('diff'); else { switchMainTab('report'); switchFrSubTab('diff'); }" title="Xem danh sách dòng lệch IFS">
-    <span class="nav-diff-label">Số dòng lệch IFS</span>
-    <span class="nav-diff-val" id="frKpiDiff">0</span>
+    <!-- THẺ SỐ DÒNG LỆCH IFS TÁCH RỜI SÁT LỀ PHẢI -->
+    <div class="nav-diff-badge role-operator" onclick="if(!document.getElementById('paneReport').classList.contains('hidden')) switchFrSubTab('diff'); else { switchMainTab('report'); switchFrSubTab('diff'); }" title="Xem danh sách dòng lệch IFS">
+      <span class="nav-diff-label">Số dòng lệch IFS</span>
+      <span class="nav-diff-val" id="frKpiDiff">0</span>
+    </div>
   </div>
-</div>
 
   <!-- TAB 1: ĐỒNG BỘ & LẬP PHIẾU -->
   <div id="paneControl">
@@ -699,53 +694,53 @@
   <!-- TAB 2: BÁO CÁO NHIÊN LIỆU -->
   <div id="paneReport" class="hidden">
     <div class="fr-kpi-frame">
-  <div class="fr-kpi-title">Trạm nhiên liệu</div>
-  <div class="fr-kpi-grid">
-    <div class="fr-kpi-card">
-      <div class="fr-kpi-label">Tồn đầu tháng</div>
-      <div class="fr-kpi-val" id="frKpiOpen">-</div>
-      <div class="fr-kpi-sub" id="frKpiOpenCost"></div>
+      <div class="fr-kpi-title">Trạm nhiên liệu</div>
+      <div class="fr-kpi-grid">
+        <div class="fr-kpi-card">
+          <div class="fr-kpi-label">Tồn đầu tháng</div>
+          <div class="fr-kpi-val" id="frKpiOpen">-</div>
+          <div class="fr-kpi-sub" id="frKpiOpenCost"></div>
+        </div>
+        <div class="fr-kpi-card">
+          <div class="fr-kpi-label">Nhập trong tháng</div>
+          <div class="fr-kpi-val" id="frKpiImport">-</div>
+          <div class="fr-kpi-sub" id="frKpiImportCost"></div>
+        </div>
+        <div class="fr-kpi-card">
+          <div class="fr-kpi-label">Tổng xuất</div>
+          <div class="fr-kpi-val" id="frKpiExport">-</div>
+          <div class="fr-kpi-sub" id="frKpiExportCost"></div>
+        </div>
+        <div class="fr-kpi-card">
+          <div class="fr-kpi-label">Tồn cuối tháng</div>
+          <div class="fr-kpi-val" id="frKpiClose">-</div>
+          <div class="fr-kpi-sub" id="frKpiCloseCost"></div>
+        </div>
+      </div>
+      <div class="fr-kpi-title">Máy phát điện</div>
+      <div class="fr-kpi-grid">
+        <div class="fr-kpi-card">
+          <div class="fr-kpi-label">Tồn đầu tháng</div>
+          <div class="fr-kpi-val" id="frGenOpen">-</div>
+          <div class="fr-kpi-sub" id="frGenOpenCost"></div>
+        </div>
+        <div class="fr-kpi-card">
+          <div class="fr-kpi-label">Nhập trong tháng</div>
+          <div class="fr-kpi-val" id="frGenImport">-</div>
+          <div class="fr-kpi-sub" id="frGenImportCost"></div>
+        </div>
+        <div class="fr-kpi-card">
+          <div class="fr-kpi-label">Tiêu hao trong tháng</div>
+          <div class="fr-kpi-val" id="frGenExport">-</div>
+          <div class="fr-kpi-sub" id="frGenExportCost"></div>
+        </div>
+        <div class="fr-kpi-card">
+          <div class="fr-kpi-label">Tồn cuối tháng</div>
+          <div class="fr-kpi-val" id="frGenClose">-</div>
+          <div class="fr-kpi-sub" id="frGenCloseCost"></div>
+        </div>
+      </div>
     </div>
-    <div class="fr-kpi-card">
-      <div class="fr-kpi-label">Nhập trong tháng</div>
-      <div class="fr-kpi-val" id="frKpiImport">-</div>
-      <div class="fr-kpi-sub" id="frKpiImportCost"></div>
-    </div>
-    <div class="fr-kpi-card">
-      <div class="fr-kpi-label">Tổng xuất</div>
-      <div class="fr-kpi-val" id="frKpiExport">-</div>
-      <div class="fr-kpi-sub" id="frKpiExportCost"></div>
-    </div>
-    <div class="fr-kpi-card">
-      <div class="fr-kpi-label">Tồn cuối tháng</div>
-      <div class="fr-kpi-val" id="frKpiClose">-</div>
-      <div class="fr-kpi-sub" id="frKpiCloseCost"></div>
-    </div>
-  </div>
-  <div class="fr-kpi-title">Máy phát điện</div>
-  <div class="fr-kpi-grid">
-    <div class="fr-kpi-card">
-      <div class="fr-kpi-label">Tồn đầu tháng</div>
-      <div class="fr-kpi-val" id="frGenOpen">-</div>
-      <div class="fr-kpi-sub" id="frGenOpenCost"></div>
-    </div>
-    <div class="fr-kpi-card">
-      <div class="fr-kpi-label">Nhập trong tháng</div>
-      <div class="fr-kpi-val" id="frGenImport">-</div>
-      <div class="fr-kpi-sub" id="frGenImportCost"></div>
-    </div>
-    <div class="fr-kpi-card">
-      <div class="fr-kpi-label">Tiêu hao trong tháng</div>
-      <div class="fr-kpi-val" id="frGenExport">-</div>
-      <div class="fr-kpi-sub" id="frGenExportCost"></div>
-    </div>
-    <div class="fr-kpi-card">
-      <div class="fr-kpi-label">Tồn cuối tháng</div>
-      <div class="fr-kpi-val" id="frGenClose">-</div>
-      <div class="fr-kpi-sub" id="frGenCloseCost"></div>
-    </div>
-  </div>
-</div>
 
     <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
       <div class="fr-subtabs">
@@ -970,8 +965,8 @@
   const GAS_API_TOKEN  = "HHIT_FUEL_2026";
 
   // ===== CẤU HÌNH PHÂN QUYỀN PIN (3 CẤP) =====
-  const PIN_OPERATOR = "5656"; // Hiện cả 3 Tab + nút Cập nhật, ẩn Mở Google Sheet
-  const PIN_ADMIN    = "8578"; // Hiện đầy đủ toàn bộ chức năng
+  const PIN_OPERATOR = "5656";
+  const PIN_ADMIN    = "8578";
   let currentRole = sessionStorage.getItem("hhit_pin_role") || "guest";
 
   function applyRoleAccess() {
@@ -1060,18 +1055,6 @@
   let FD_CHART_MONTHLY = null;
   let FD_CHART_PIE = null;
   let FD_CHART_VEH = null;
-
-  const frParseNum = (n) => {
-    if (n === "" || n === null || n === undefined) return NaN;
-    if (typeof n === "number") return n;
-    let s = String(n).trim().replace(/\s+/g, "");
-    if (/^-?\d{1,3}(\.\d{3})+(,\d+)?$/.test(s)) {
-      s = s.replace(/\./g, "").replace(",", ".");
-    } else if (s.includes(",") && !s.includes(".")) {
-      s = s.replace(",", ".");
-    }
-    return Number(s);
-  };
 
   const frFmt = (n) => (n === "" || n === null || n === undefined) ? "" : Number(n).toLocaleString("vi-VN");
   const frFmtMoney = (n) => (n === "" || n === null || n === undefined) ? "" : Math.round(Number(n)).toLocaleString("vi-VN");
@@ -1195,7 +1178,6 @@
     renderFrAll();
   }
 
-  // Ô vừa thay đổi ở lần đồng bộ gần nhất (chỉ giữ trong bộ nhớ, mất khi tải lại)
   let FR_CHANGED = new Set();
   const frChangedCls = (name, day) => FR_CHANGED.has(`${name}|${day}`) ? "fr-changed" : "";
 
@@ -1317,7 +1299,6 @@
     const customWeekends = Array.isArray(FR_DATA.dayWeekends) ? FR_DATA.dayWeekends : [];
     for (let d = 1; d <= FR_DATA.daysInMonth; d++) {
       const label = customHeaders[d - 1] || d;
-      // Ưu tiên tô đỏ Thứ 7/CN theo đúng màu đọc trực tiếp từ Google Sheet (khớp cả chu kỳ 26->25)
       const isWeekend = customWeekends.length >= d
         ? Boolean(customWeekends[d - 1])
         : (!FR_DATA.isCustomCycle && [0, 6].includes(new Date(FR_DATA.year, FR_DATA.monthNum - 1, d).getDay()));
@@ -1438,14 +1419,13 @@
       FD_DATA.groupOrder.map(g => `<option value="${g}">${g}</option>`).join("");
     populateFdVehicles();
 
-    // Ẩn/hiện nút tích so sánh năm trước (mặc định luôn tắt)
     const cmpWrap = document.getElementById("fdCompareWrap");
     const cmpChk = document.getElementById("fdChkComparePrev");
     const cmpLbl = document.getElementById("fdCompareLabel");
     const canCompare = Boolean(FD_DATA.prevYear && Array.isArray(FD_DATA.prevVehicles));
     if (cmpWrap && cmpChk && cmpLbl) {
       cmpWrap.classList.toggle("hidden", !canCompare);
-      cmpChk.checked = false; // Mặc định tắt
+      cmpChk.checked = false;
       cmpLbl.textContent = canCompare ? `So sánh với năm ${FD_DATA.prevYear}` : "So sánh với năm trước";
     }
   }
@@ -1512,7 +1492,6 @@
       }
     });
 
-    // Tính dữ liệu cùng kỳ năm trước (nếu có)
     const prevMonthlyTotals = new Array(12).fill(0);
     const prevColSums = new Array(12).fill(0);
     let prevGrandTotal = 0;
@@ -1537,7 +1516,6 @@
 
     const vehBars = Object.values(vehMap);
 
-    // Dựng bảng Summary
     document.getElementById("fdTblHead").innerHTML =
       '<th style="padding:6px; border:1px solid #cbd5e1;">Sr No</th>' +
       '<th style="padding:6px; border:1px solid #cbd5e1; text-align:left;">Particulars</th>' +
@@ -1598,7 +1576,6 @@
 
     const dlPlugins = (typeof ChartDataLabels !== "undefined") ? [ChartDataLabels] : [];
 
-    // 1. BIỂU ĐỒ CỘT THEO THÁNG
     const monthlyDatasets = [
       { label: String(FD_DATA.year), data: monthlyTotals, backgroundColor: "#0f4c81", borderRadius: 4 }
     ];
@@ -1638,7 +1615,6 @@
       }
     });
 
-    // 2. BIỂU ĐỒ TRÒN PIE
     if (FD_CHART_PIE) FD_CHART_PIE.destroy();
     FD_CHART_PIE = new Chart(document.getElementById("fdChartPie"), {
       type: "pie",
@@ -1680,7 +1656,6 @@
       }
     });
 
-    // 3. BIỂU ĐỒ CỘT THEO PHƯƠNG TIỆN
     const vehDatasets = [
       { label: String(FD_DATA.year), data: vehBars.map(x => x.cur), backgroundColor: "#0f766e", borderRadius: 3 }
     ];
@@ -1714,7 +1689,7 @@
             color: "#0f172a",
             font: { size: 9, weight: "bold" },
             formatter: (v, ctx) => {
-              if (hasPrev && ctx.datasetIndex === 0) return ""; // Giữ biểu đồ gọn, chỉ hiện nhãn số năm hiện tại
+              if (hasPrev && ctx.datasetIndex === 0) return "";
               return v > 0 ? Math.round(v).toLocaleString("vi-VN") : "";
             }
           }
@@ -1772,7 +1747,7 @@
       const data = await resp.json();
       if (data.success && Array.isArray(data.sheets)) {
         sel.innerHTML = data.sheets.map(n => `<option value="${n}">${n}</option>`).join("");
-        loadConsumptionMatrix();
+        await loadConsumptionMatrix();
       } else {
         document.getElementById("consTbody").innerHTML = `<tr><td colspan="34" style="text-align:center;color:#b91c1c;padding:20px;">${data.message || "Không tải được danh sách tháng."}</td></tr>`;
       }
@@ -1867,7 +1842,6 @@
     });
     b += `</tr>`;
 
-    // Gom các dòng (Lít / Giờ / Km / WT) theo từng xe
     const groups = [];
     let currentGroup = null;
     rows.forEach(r => {
@@ -1884,7 +1858,6 @@
     groups.forEach(g => {
       if (keyword && !g.veh.toLowerCase().includes(keyword)) return;
 
-      // Kiểm tra xe có phát sinh dữ liệu (Lít / Giờ / Km / WT) trong các cột đang hiển thị hay không
       const hasAnyData = g.rows.some(r =>
         activeColIndices.some(i => isConsValNotEmpty(r[i + 3]))
       );
@@ -1899,7 +1872,6 @@
         else if (lbl.includes("giờ") || lbl.includes("gio")) rowCls = "row-gio";
         else if (lbl.includes("km")) rowCls = "row-km";
 
-        // Dòng đầu của xe hiển thị STT đánh lại liên tục (1, 2, 3...)
         const sttCell = idx === 0 ? displayStt : "";
         b += `<tr class="${rowCls}"><td class="c-stt">${sttCell}</td><td class="c-veh">${r[1] || ""}</td><td class="c-lbl">${r[2] || ""}</td>`;
         activeColIndices.forEach(i => {
@@ -1917,689 +1889,767 @@
     if (consRawData) renderConsumptionTable(consRawData);
   }
 
-  // ===== TẠO ẢNH LOGO HATECO HHIT (PNG Base64) CHO EXCEL & PDF =====
-// ===== 1. LOGO HATECO HHIT CHUẨN (5 DẢI XANH - TRẮNG - ĐỎ - TRẮNG - XANH BẰNG NHAU) =====
-const HHIT_LOGO_SVG = `<svg xmlns="http://www.w3.org/2000/svg" width="280" height="72" viewBox="0 0 280 72" role="img" aria-label="HATECO HHIT">
-  <!-- Nhóm chữ HATECO nghiêng, nét mảnh hơn -->
+  // ===== LOGO HATECO HHIT CHUẨN =====
+  const HHIT_LOGO_SVG = `<svg xmlns="http://www.w3.org/2000/svg" width="280" height="72" viewBox="0 0 280 72" role="img" aria-label="HATECO HHIT">
   <g transform="translate(12, 2) skewX(-13)">
     <text x="0" y="42" font-family="Arial, Helvetica, sans-serif" font-weight="600" font-size="42" fill="#1A1951" letter-spacing="1.5">HAT</text>
-    
-    <!-- Chữ E cách điệu: 5 dải bằng nhau (tổng cao 30px từ y=12 đến y=42), rộng 26px bằng chữ T -->
     <rect x="96" y="12" width="26" height="6" fill="#1A1951"/>
     <rect x="96" y="18" width="26" height="6" fill="#FFFFFF"/>
     <rect x="96" y="24" width="26" height="6" fill="#E82228"/>
     <rect x="96" y="30" width="26" height="6" fill="#FFFFFF"/>
     <rect x="96" y="36" width="26" height="6" fill="#1A1951"/>
-    
     <text x="132" y="42" font-family="Arial, Helvetica, sans-serif" font-weight="600" font-size="42" fill="#1A1951" letter-spacing="1.5">CO</text>
   </g>
-
-  <!-- Chữ HHIT đứng thẳng, nét mảnh, căn dưới chữ O -->
   <text x="175" y="61" font-family="Arial, Helvetica, sans-serif" font-weight="600" font-size="14" fill="#E82228" letter-spacing="1.5">HHIT</text>
 </svg>`;
 
-function getHhitLogoPngBase64() {
-  return new Promise((resolve) => {
-    const img = new Image();
-    img.onload = () => {
-      const c = document.createElement("canvas");
-      c.width = 280; c.height = 72;
-      c.getContext("2d").drawImage(img, 0, 0);
-      resolve(c.toDataURL("image/png"));
-    };
-    img.src = "data:image/svg+xml;base64," + btoa(unescape(encodeURIComponent(HHIT_LOGO_SVG)));
-  });
-}
-
-// ===== HELPER: TẠO 2 BIỂU ĐỒ DASHBOARD NĂM (PNG BASE64) CHO EXCEL & PDF =====
-function renderDashboardChartsPng(summaryData) {
-  const months = summaryData.months || ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
-  const groupOrder = summaryData.groupOrder || ["TT","RTG","RS+EH","Other","EG","FL"];
-  const vehicles = summaryData.vehicles || [];
-  const year = summaryData.year || (FR_DATA ? FR_DATA.year : new Date().getFullYear());
-
-  const monthTotals = new Array(12).fill(0);
-  const groupTotals = {};
-  groupOrder.forEach(g => groupTotals[g] = 0);
-
-  vehicles.forEach(v => {
-    (v.months || []).forEach((val, idx) => { monthTotals[idx] += Number(val) || 0; });
-    if (groupTotals[v.group] !== undefined) {
-      groupTotals[v.group] += Number(v.total) || 0;
-    }
-  });
-
-  // --- Biểu đồ 1: Cột 12 tháng ---
-  const c1 = document.createElement("canvas");
-  c1.width = 760; c1.height = 300;
-  const ctx1 = c1.getContext("2d");
-  ctx1.fillStyle = "#FFFFFF";
-  ctx1.fillRect(0, 0, c1.width, c1.height);
-
-  ctx1.fillStyle = "#0F172A";
-  ctx1.font = "bold 16px Arial, sans-serif";
-  ctx1.textAlign = "center";
-  ctx1.fillText(`TIÊU THỤ NHIÊN LIỆU NĂM ${year} (LÍT)`, c1.width / 2, 26);
-
-  const maxM = Math.max(1, ...monthTotals);
-  const padL = 55, padR = 25, padT = 48, padB = 40;
-  const chartW = c1.width - padL - padR;
-  const chartH = c1.height - padT - padB;
-  const barW = Math.floor(chartW / 12 * 0.62);
-  const stepW = chartW / 12;
-
-  ctx1.strokeStyle = "#E2E8F0";
-  ctx1.lineWidth = 1;
-  for (let i = 0; i <= 4; i++) {
-    const y = padT + (chartH * i) / 4;
-    ctx1.beginPath(); ctx1.moveTo(padL, y); ctx1.lineTo(c1.width - padR, y); ctx1.stroke();
-    ctx1.fillStyle = "#64748B";
-    ctx1.font = "11px Arial, sans-serif";
-    ctx1.textAlign = "right";
-    ctx1.fillText(Math.round(maxM * (1 - i / 4)).toLocaleString("vi-VN"), padL - 6, y + 4);
+  function getHhitLogoPngBase64() {
+    return new Promise((resolve) => {
+      const img = new Image();
+      img.onload = () => {
+        const c = document.createElement("canvas");
+        c.width = 280; c.height = 72;
+        c.getContext("2d").drawImage(img, 0, 0);
+        resolve(c.toDataURL("image/png"));
+      };
+      img.src = "data:image/svg+xml;base64," + btoa(unescape(encodeURIComponent(HHIT_LOGO_SVG)));
+    });
   }
 
-  monthTotals.forEach((val, idx) => {
-    const h = (val / maxM) * chartH;
-    const x = padL + idx * stepW + (stepW - barW) / 2;
-    const y = padT + chartH - h;
-    ctx1.fillStyle = "#0F4C81";
-    ctx1.fillRect(x, y, barW, h);
+  // ===== HELPER: TẠO 2 BIỂU ĐỒ DASHBOARD NĂM (PNG BASE64) CHO EXCEL & PDF =====
+  function renderDashboardChartsPng(summaryData) {
+    const months = summaryData.months || ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+    const groupOrder = summaryData.groupOrder || ["TT","RTG","RS+EH","Other","EG","FL"];
+    const vehicles = summaryData.vehicles || [];
+    const year = summaryData.year || (FR_DATA ? FR_DATA.year : new Date().getFullYear());
+
+    const monthTotals = new Array(12).fill(0);
+    const groupTotals = {};
+    groupOrder.forEach(g => groupTotals[g] = 0);
+
+    vehicles.forEach(v => {
+      (v.months || []).forEach((val, idx) => { monthTotals[idx] += Number(val) || 0; });
+      if (groupTotals[v.group] !== undefined) {
+        groupTotals[v.group] += Number(v.total) || 0;
+      }
+    });
+
+    // --- Biểu đồ 1: Cột 12 tháng ---
+    const c1 = document.createElement("canvas");
+    c1.width = 760; c1.height = 300;
+    const ctx1 = c1.getContext("2d");
+    ctx1.fillStyle = "#FFFFFF";
+    ctx1.fillRect(0, 0, c1.width, c1.height);
 
     ctx1.fillStyle = "#0F172A";
-    ctx1.font = "bold 10px Arial, sans-serif";
+    ctx1.font = "bold 16px Arial, sans-serif";
     ctx1.textAlign = "center";
-    if (val > 0) ctx1.fillText(Math.round(val).toLocaleString("vi-VN"), x + barW / 2, y - 5);
+    ctx1.fillText(`TIÊU THỤ NHIÊN LIỆU NĂM ${year} (LÍT)`, c1.width / 2, 26);
 
-    ctx1.fillStyle = "#334155";
-    ctx1.font = "bold 11px Arial, sans-serif";
-    ctx1.fillText(months[idx], x + barW / 2, padT + chartH + 18);
-  });
+    const maxM = Math.max(1, ...monthTotals);
+    const padL = 55, padR = 25, padT = 48, padB = 40;
+    const chartW = c1.width - padL - padR;
+    const chartH = c1.height - padT - padB;
+    const barW = Math.floor(chartW / 12 * 0.62);
+    const stepW = chartW / 12;
 
-  // --- Biểu đồ 2: Tròn tỷ trọng theo nhóm ---
-  const c2 = document.createElement("canvas");
-  c2.width = 460; c2.height = 300;
-  const ctx2 = c2.getContext("2d");
-  ctx2.fillStyle = "#FFFFFF";
-  ctx2.fillRect(0, 0, c2.width, c2.height);
+    ctx1.strokeStyle = "#E2E8F0";
+    ctx1.lineWidth = 1;
+    for (let i = 0; i <= 4; i++) {
+      const y = padT + (chartH * i) / 4;
+      ctx1.beginPath(); ctx1.moveTo(padL, y); ctx1.lineTo(c1.width - padR, y); ctx1.stroke();
+      ctx1.fillStyle = "#64748B";
+      ctx1.font = "11px Arial, sans-serif";
+      ctx1.textAlign = "right";
+      ctx1.fillText(Math.round(maxM * (1 - i / 4)).toLocaleString("vi-VN"), padL - 6, y + 4);
+    }
 
-  ctx2.fillStyle = "#0F172A";
-  ctx2.font = "bold 16px Arial, sans-serif";
-  ctx2.textAlign = "center";
-  ctx2.fillText("TỶ TRỌNG TIÊU THỤ THEO NHÓM", c2.width / 2, 26);
+    monthTotals.forEach((val, idx) => {
+      const h = (val / maxM) * chartH;
+      const x = padL + idx * stepW + (stepW - barW) / 2;
+      const y = padT + chartH - h;
+      ctx1.fillStyle = "#0F4C81";
+      ctx1.fillRect(x, y, barW, h);
 
-  const colors = ["#16A34A", "#9333EA", "#0EA5E9", "#F59E0B", "#64748B", "#EF4444"];
-  const grandTotal = groupOrder.reduce((s, g) => s + groupTotals[g], 0) || 1;
-  const cx = 140, cy = 165, r = 95;
-  let startAngle = -Math.PI / 2;
+      ctx1.fillStyle = "#0F172A";
+      ctx1.font = "bold 10px Arial, sans-serif";
+      ctx1.textAlign = "center";
+      if (val > 0) ctx1.fillText(Math.round(val).toLocaleString("vi-VN"), x + barW / 2, y - 5);
 
-  groupOrder.forEach((g, idx) => {
-    const val = groupTotals[g];
-    if (val <= 0) return;
-    const slice = (val / grandTotal) * Math.PI * 2;
-    ctx2.beginPath();
-    ctx2.moveTo(cx, cy);
-    ctx2.arc(cx, cy, r, startAngle, startAngle + slice);
-    ctx2.closePath();
-    ctx2.fillStyle = colors[idx % colors.length];
-    ctx2.fill();
-    startAngle += slice;
-  });
+      ctx1.fillStyle = "#334155";
+      ctx1.font = "bold 11px Arial, sans-serif";
+      ctx1.fillText(months[idx], x + barW / 2, padT + chartH + 18);
+    });
 
-  // Chú thích bên phải
-  groupOrder.forEach((g, idx) => {
-    const val = groupTotals[g];
-    const pct = ((val / grandTotal) * 100).toFixed(1);
-    const ly = 72 + idx * 34;
-    ctx2.fillStyle = colors[idx % colors.length];
-    ctx2.fillRect(265, ly, 14, 14);
+    // --- Biểu đồ 2: Tròn tỷ trọng theo nhóm ---
+    const c2 = document.createElement("canvas");
+    c2.width = 460; c2.height = 300;
+    const ctx2 = c2.getContext("2d");
+    ctx2.fillStyle = "#FFFFFF";
+    ctx2.fillRect(0, 0, c2.width, c2.height);
+
     ctx2.fillStyle = "#0F172A";
-    ctx2.font = "bold 12px Arial, sans-serif";
-    ctx2.textAlign = "left";
-    ctx2.fillText(`${g}: ${pct}%`, 286, ly + 11);
-    ctx2.fillStyle = "#64748B";
-    ctx2.font = "11px Arial, sans-serif";
-    ctx2.fillText(`${Math.round(val).toLocaleString("vi-VN")} L`, 286, ly + 25);
-  });
+    ctx2.font = "bold 16px Arial, sans-serif";
+    ctx2.textAlign = "center";
+    ctx2.fillText("TỶ TRỌNG TIÊU THỤ THEO NHÓM", c2.width / 2, 26);
 
-  return {
-    barPng: c1.toDataURL("image/png"),
-    piePng: c2.toDataURL("image/png"),
-    monthTotals,
-    groupTotals,
-    grandTotal
-  };
-}
+    const colors = ["#16A34A", "#9333EA", "#0EA5E9", "#F59E0B", "#64748B", "#EF4444"];
+    const grandTotal = groupOrder.reduce((s, g) => s + groupTotals[g], 0) || 1;
+    const cx = 140, cy = 165, r = 95;
+    let startAngle = -Math.PI / 2;
 
-// ===== HELPER: LẤY DỮ LIỆU DASHBOARD NĂM =====
-async function ensureSummaryDataForExport(year) {
-  if (typeof FR_SUMMARY_DATA !== "undefined" && FR_SUMMARY_DATA && Number(FR_SUMMARY_DATA.year) === Number(year)) {
-    return FR_SUMMARY_DATA;
+    groupOrder.forEach((g, idx) => {
+      const val = groupTotals[g];
+      if (val <= 0) return;
+      const slice = (val / grandTotal) * Math.PI * 2;
+      ctx2.beginPath();
+      ctx2.moveTo(cx, cy);
+      ctx2.arc(cx, cy, r, startAngle, startAngle + slice);
+      ctx2.closePath();
+      ctx2.fillStyle = colors[idx % colors.length];
+      ctx2.fill();
+      startAngle += slice;
+    });
+
+    groupOrder.forEach((g, idx) => {
+      const val = groupTotals[g];
+      const pct = ((val / grandTotal) * 100).toFixed(1);
+      const ly = 72 + idx * 34;
+      ctx2.fillStyle = colors[idx % colors.length];
+      ctx2.fillRect(265, ly, 14, 14);
+      ctx2.fillStyle = "#0F172A";
+      ctx2.font = "bold 12px Arial, sans-serif";
+      ctx2.textAlign = "left";
+      ctx2.fillText(`${g}: ${pct}%`, 286, ly + 11);
+      ctx2.fillStyle = "#64748B";
+      ctx2.font = "11px Arial, sans-serif";
+      ctx2.fillText(`${Math.round(val).toLocaleString("vi-VN")} L`, 286, ly + 25);
+    });
+
+    return {
+      barPng: c1.toDataURL("image/png"),
+      piePng: c2.toDataURL("image/png"),
+      monthTotals,
+      groupTotals,
+      grandTotal
+    };
   }
-  const url = (typeof FUEL_REPORT_API_URL !== "undefined") ? FUEL_REPORT_API_URL : "";
-  if (!url) return null;
-  const res = await fetch(url, {
-    method: "POST",
-    body: JSON.stringify({ action: "get_fuel_summary", year: year })
-  });
-  const data = await res.json();
-  return (data && data.ok) ? data : null;
-}
 
-// ===== 1. XUẤT EXCEL (.XLSX) ĐỦ 3 SHEET: BÁO CÁO + TIÊU THỤ + DASHBOARD =====
-async function exportCombinedReportExcel() {
-  if (typeof ExcelJS === "undefined") {
-    alert("Thư viện ExcelJS chưa tải xong. Vui lòng kiểm tra kết nối mạng!");
-    return;
-  }
-
-  const frMeta = document.getElementById("frMetaText");
-  const consMeta = document.getElementById("consUpdated");
-  const oldFrText = frMeta ? frMeta.textContent : "";
-  const oldConsText = consMeta ? consMeta.textContent : "";
-  if (frMeta) frMeta.textContent = "⏳ Đang xuất Excel (3 tab)...";
-  if (consMeta) consMeta.textContent = "⏳ Đang xuất Excel (3 tab)...";
-
-  try {
-    if (!FR_DATA) await loadFuelReportData();
-    if (!consRawData) {
-      const sel = document.getElementById("consSheetSelect");
-      if (!sel || sel.options.length === 0) await initConsumptionTab();
-      else await loadConsumptionMatrix();
+  // ===== HELPER: LẤY DỮ LIỆU DASHBOARD NĂM (SỬ DỤNG ĐÚNG FD_DATA & FUEL_REPORT_URL) =====
+  async function ensureSummaryDataForExport(year) {
+    if (FD_DATA && Array.isArray(FD_DATA.vehicles) && FD_DATA.vehicles.length > 0 && Number(FD_DATA.year) === Number(year)) {
+      return FD_DATA;
     }
-    const summaryData = await ensureSummaryDataForExport(FR_DATA.year);
+    try {
+      const res = await fetch(FUEL_REPORT_URL, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({ action: "get_fuel_summary", year: Number(year) })
+      });
+      const data = await res.json();
+      if (data && (data.ok || data.success) && Array.isArray(data.vehicles)) {
+        FD_DATA = data;
+        return data;
+      }
+    } catch (e) {
+      console.error("Lỗi tải Dashboard khi xuất báo cáo:", e);
+    }
+    return null;
+  }
 
-    const wb = new ExcelJS.Workbook();
-    const logoBase64 = await getHhitLogoPngBase64();
-    const logoId = wb.addImage({ base64: logoBase64, extension: "png" });
+  /**
+   * Lọc bỏ toàn bộ các dòng (Lít, Giờ, Km, WT) của những phương tiện không phát sinh nhiên liệu
+   * trong tháng (tổng các cột ngày Lít = 0).
+   */
+  function getActiveConsRows(consRows, activeConsCols) {
+    if (!Array.isArray(consRows) || consRows.length === 0) return [];
+    const result = [];
+    let currentGroup = [];
+    let currentHasFuel = false;
 
-    const borderThin = {
-      top: { style: "thin", color: { argb: "FFCBD5E1" } },
-      left: { style: "thin", color: { argb: "FFCBD5E1" } },
-      bottom: { style: "thin", color: { argb: "FFCBD5E1" } },
-      right: { style: "thin", color: { argb: "FFCBD5E1" } }
+    const flushGroup = () => {
+      if (currentGroup.length > 0 && currentHasFuel) {
+        result.push(...currentGroup);
+      }
+      currentGroup = [];
+      currentHasFuel = false;
     };
 
-    const drawCompanyHeader = (ws, titleText, subTitle, totalCols) => {
-      ws.addImage(logoId, { tl: { col: 0.2, row: 0.15 }, ext: { width: 185, height: 48 } });
-      ws.mergeCells(1, 5, 1, totalCols);
-      const c1 = ws.getCell(1, 5);
-      c1.value = "CÔNG TY CẢNG CONTAINER QUỐC TẾ HATECO HẢI PHÒNG";
-      c1.font = { name: "Arial", size: 13, bold: true, color: { argb: "FF1A1951" } };
-      c1.alignment = { vertical: "middle", horizontal: "left" };
+    for (let i = 0; i < consRows.length; i++) {
+      const r = consRows[i] || [];
+      const vehName = String(r[1] || "").trim();
+      const label = String(r[2] || "").trim().toLowerCase();
 
-      ws.mergeCells(2, 5, 2, totalCols);
-      const c2 = ws.getCell(2, 5);
-      c2.value = "Bến số 5, số 6 khu bến cảng Lạch Huyện, thị trấn Cát Hải, huyện Cát Hải, TP. Hải Phòng, Việt Nam";
-      c2.font = { name: "Arial", size: 9.5, italic: true, color: { argb: "FF475569" } };
-      c2.alignment = { vertical: "middle", horizontal: "left" };
+      if (vehName !== "") {
+        flushGroup();
+      }
+      currentGroup.push(r);
 
-      ws.mergeCells(4, 1, 4, totalCols);
-      const c4 = ws.getCell(4, 1);
-      c4.value = titleText;
-      c4.font = { name: "Arial", size: 13, bold: true, color: { argb: "FF0F172A" } };
-      c4.alignment = { vertical: "middle", horizontal: "center" };
+      if (
+        label.includes("lít") ||
+        label.includes("lit") ||
+        (vehName !== "" && !label.includes("giờ") && !label.includes("gio") && !label.includes("km") && !label.includes("wt"))
+      ) {
+        for (let k = 0; k < activeConsCols.length; k++) {
+          const colIdx = activeConsCols[k] + 3;
+          const val = parseFloat(String(r[colIdx] || "").replace(/,/g, "").trim());
+          if (!isNaN(val) && val > 0) {
+            currentHasFuel = true;
+            break;
+          }
+        }
+      }
+    }
+    flushGroup();
+    return result;
+  }
 
-      ws.mergeCells(5, 1, 5, totalCols);
-      const c5 = ws.getCell(5, 1);
-      c5.value = subTitle;
-      c5.font = { name: "Arial", size: 10.5, bold: true, color: { argb: "FF334155" } };
-      c5.alignment = { vertical: "middle", horizontal: "center" };
-    };
+  // ===== 1. XUẤT EXCEL (.XLSX) ĐỦ 3 SHEET: BÁO CÁO + TIÊU THỤ + DASHBOARD =====
+  async function exportCombinedReportExcel() {
+    if (typeof ExcelJS === "undefined") {
+      alert("Thư viện ExcelJS chưa tải xong. Vui lòng kiểm tra kết nối mạng!");
+      return;
+    }
 
-    const drawKpiBlocks = (ws, totalCols) => {
-      const kpi = FR_DATA.kpi || {};
-      const gen = kpi.gen || {};
-      const drawRow = (startRow, groupTitle, cards) => {
-        ws.mergeCells(startRow, 1, startRow, totalCols);
-        const gt = ws.getCell(startRow, 1);
-        gt.value = groupTitle;
-        gt.font = { name: "Arial", size: 9.5, bold: true, color: { argb: "FF334155" } };
-        const span = Math.max(2, Math.floor(Math.min(totalCols, 16) / 4));
-        cards.forEach((card, i) => {
-          const cStart = 1 + i * span;
-          const cEnd = cStart + span - 1;
-          ws.mergeCells(startRow + 1, cStart, startRow + 1, cEnd);
-          const lbl = ws.getCell(startRow + 1, cStart);
-          lbl.value = card.label;
-          lbl.font = { name: "Arial", size: 8.5, bold: true, color: { argb: "FF64748B" } };
-          lbl.fill = { type: "pattern", pattern: "solid", fgColor: { argb: "FFF8FAFC" } };
-          lbl.border = borderThin;
-          lbl.alignment = { horizontal: "center", vertical: "middle" };
+    const frMeta = document.getElementById("frMetaText");
+    const consMeta = document.getElementById("consUpdated");
+    const oldFrText = frMeta ? frMeta.textContent : "";
+    const oldConsText = consMeta ? consMeta.textContent : "";
+    if (frMeta) frMeta.textContent = "⏳ Đang xuất Excel (3 tab)...";
+    if (consMeta) consMeta.textContent = "⏳ Đang xuất Excel (3 tab)...";
 
-          ws.mergeCells(startRow + 2, cStart, startRow + 2, cEnd);
-          const val = ws.getCell(startRow + 2, cStart);
-          val.value = `${card.qty}${card.cost ? "\n" + card.cost : ""}`;
-          val.font = { name: "Arial", size: 10.5, bold: true, color: { argb: "FF1E3A8A" } };
-          val.fill = { type: "pattern", pattern: "solid", fgColor: { argb: "FFFFFFFF" } };
-          val.border = borderThin;
-          val.alignment = { horizontal: "center", vertical: "middle", wrapText: true };
-        });
-        ws.getRow(startRow + 2).height = 30;
+    try {
+      if (!FR_DATA) await loadFuelReportData();
+      if (!FR_DATA) {
+        alert("Không có dữ liệu Báo cáo nhiên liệu để xuất Excel!");
+        return;
+      }
+
+      if (!consRawData || !Array.isArray(consRawData.rows) || consRawData.rows.length === 0) {
+        const sel = document.getElementById("consSheetSelect");
+        if (!sel || sel.options.length === 0) await initConsumptionTab();
+        else await loadConsumptionMatrix();
+      }
+      const summaryData = await ensureSummaryDataForExport(FR_DATA.year);
+
+      const wb = new ExcelJS.Workbook();
+      const logoBase64 = await getHhitLogoPngBase64();
+      const logoId = wb.addImage({ base64: logoBase64, extension: "png" });
+
+      const borderThin = {
+        top: { style: "thin", color: { argb: "FFCBD5E1" } },
+        left: { style: "thin", color: { argb: "FFCBD5E1" } },
+        bottom: { style: "thin", color: { argb: "FFCBD5E1" } },
+        right: { style: "thin", color: { argb: "FFCBD5E1" } }
       };
-      drawRow(7, "TRẠM NHIÊN LIỆU", [
-        { label: "Tồn đầu tháng", qty: frFmt(kpi.openStock) + " L", cost: kpi.openCost ? frFmtMoney(kpi.openCost) + " đ" : "" },
-        { label: "Nhập trong tháng", qty: frFmt(kpi.importQty) + " L", cost: kpi.importCost ? frFmtMoney(kpi.importCost) + " đ" : "" },
-        { label: "Tổng xuất", qty: frFmt(kpi.exportTotal) + " L", cost: kpi.exportCost ? frFmtMoney(kpi.exportCost) + " đ" : "" },
-        { label: "Tồn cuối tháng", qty: frFmt(kpi.closeStock) + " L", cost: kpi.closeCost ? frFmtMoney(kpi.closeCost) + " đ" : "" }
-      ]);
-      drawRow(11, "MÁY PHÁT ĐIỆN", [
-        { label: "Tồn đầu tháng", qty: frFmt(gen.openStock || 0) + " L", cost: gen.openCost ? frFmtMoney(gen.openCost) + " đ" : "" },
-        { label: "Nhập trong tháng", qty: frFmt(gen.importQty || 0) + " L", cost: gen.importCost ? frFmtMoney(gen.importCost) + " đ" : "" },
-        { label: "Tiêu hao trong tháng", qty: frFmt(gen.exportTotal || 0) + " L", cost: gen.exportCost ? frFmtMoney(gen.exportCost) + " đ" : "" },
-        { label: "Tồn cuối tháng", qty: frFmt(gen.closeStock || 0) + " L", cost: gen.closeCost ? frFmtMoney(gen.closeCost) + " đ" : "" }
-      ]);
-    };
 
-    // --- SHEET 1: BÁO CÁO XUẤT NHẬP NHIÊN LIỆU ---
-    const daysCount = FR_DATA.daysInMonth;
-    const totalCols1 = 4 + daysCount + 1;
-    const ws1 = wb.addWorksheet("Báo cáo nhiên liệu", { views: [{ showGridLines: true }] });
-    drawCompanyHeader(ws1, "BÁO CÁO XUẤT NHẬP NHIÊN LIỆU", `THÁNG ${FR_DATA.monthNum}-${FR_DATA.year}`, totalCols1);
-    drawKpiBlocks(ws1, totalCols1);
+      const drawCompanyHeader = (ws, titleText, subTitle, totalCols) => {
+        ws.addImage(logoId, { tl: { col: 0.2, row: 0.15 }, ext: { width: 185, height: 48 } });
+        ws.mergeCells(1, 5, 1, totalCols);
+        const c1 = ws.getCell(1, 5);
+        c1.value = "CÔNG TY CẢNG CONTAINER QUỐC TẾ HATECO HẢI PHÒNG";
+        c1.font = { name: "Arial", size: 13, bold: true, color: { argb: "FF1A1951" } };
+        c1.alignment = { vertical: "middle", horizontal: "left" };
 
-    const customHeaders = Array.isArray(FR_DATA.dayHeaders) ? FR_DATA.dayHeaders : [];
-    const customWeekends = Array.isArray(FR_DATA.dayWeekends) ? FR_DATA.dayWeekends : [];
-    const frHeadVals = ["STT", "Phương tiện", FR_DATA.woHeader || "WT", "Tổng"];
-    for (let d = 1; d <= daysCount; d++) frHeadVals.push(customHeaders[d - 1] || d);
-    frHeadVals.push("Thành tiền");
+        ws.mergeCells(2, 5, 2, totalCols);
+        const c2 = ws.getCell(2, 5);
+        c2.value = "Bến số 5, số 6 khu bến cảng Lạch Huyện, thị trấn Cát Hải, huyện Cát Hải, TP. Hải Phòng, Việt Nam";
+        c2.font = { name: "Arial", size: 9.5, italic: true, color: { argb: "FF475569" } };
+        c2.alignment = { vertical: "middle", horizontal: "left" };
 
-    const rHead = ws1.getRow(15);
-    rHead.values = frHeadVals; rHead.height = 24;
-    rHead.eachCell((cell, colNumber) => {
-      const dIdx = colNumber - 5;
-      const isWeekend = dIdx >= 0 && dIdx < daysCount && customWeekends[dIdx];
-      cell.font = { name: "Arial", size: 9, bold: true, color: { argb: isWeekend ? "FFDC2626" : "FF0F172A" } };
-      cell.fill = { type: "pattern", pattern: "solid", fgColor: { argb: isWeekend ? "FFFEE2E2" : "FFE9EEF6" } };
-      cell.alignment = { horizontal: "center", vertical: "middle", wrapText: true };
-      cell.border = borderThin;
-    });
+        ws.mergeCells(4, 1, 4, totalCols);
+        const c4 = ws.getCell(4, 1);
+        c4.value = titleText;
+        c4.font = { name: "Arial", size: 13, bold: true, color: { argb: "FF0F172A" } };
+        c4.alignment = { vertical: "middle", horizontal: "center" };
 
-    const totals = Array.isArray(FR_DATA.dailyTotals) ? FR_DATA.dailyTotals : [];
-    const totalDaySum = totals.reduce((a, v) => a + (Number(v) || 0), 0);
-    const totalCostAJ = Number(FR_DATA.totalCostAJ) || (FR_DATA.rows || []).reduce((a, r) => a + (Number(r.costAJ) || 0), 0);
-    const rSum = ws1.getRow(16);
-    rSum.values = ["", "Tổng", "", totalDaySum || "", ...totals.slice(0, daysCount).map(v => Number(v) || ""), totalCostAJ || ""];
-    rSum.eachCell((cell, colNumber) => {
-      cell.font = { name: "Arial", size: 9, bold: true, color: { argb: "FF0F4C81" } };
-      cell.fill = { type: "pattern", pattern: "solid", fgColor: { argb: "FFF1F5F9" } };
-      cell.border = borderThin;
-      if (colNumber >= 4) cell.numFmt = "#,##0";
-      cell.alignment = { horizontal: colNumber === 2 ? "left" : "right", vertical: "middle" };
-    });
+        ws.mergeCells(5, 1, 5, totalCols);
+        const c5 = ws.getCell(5, 1);
+        c5.value = subTitle;
+        c5.font = { name: "Arial", size: 10.5, bold: true, color: { argb: "FF334155" } };
+        c5.alignment = { vertical: "middle", horizontal: "center" };
+      };
 
-    (FR_DATA.rows || []).forEach((r, idx) => {
-      const row = ws1.getRow(17 + idx);
-      row.values = [
-        idx + 1, r.name, String(r.wt || "").replace(/;/g, ";\n"),
-        r.totalD === "" ? "" : Number(r.totalD),
-        ...(r.days || []).map(v => v === "" ? "" : Number(v)),
-        r.costAJ ? Number(r.costAJ) : ""
-      ];
-      row.eachCell({ includeEmpty: true }, (cell, colNumber) => {
-        cell.font = { name: "Arial", size: 9, color: { argb: "FF1E293B" } };
+      const drawKpiBlocks = (ws, totalCols) => {
+        const kpi = FR_DATA.kpi || {};
+        const gen = kpi.gen || {};
+        const drawRow = (startRow, groupTitle, cards) => {
+          ws.mergeCells(startRow, 1, startRow, totalCols);
+          const gt = ws.getCell(startRow, 1);
+          gt.value = groupTitle;
+          gt.font = { name: "Arial", size: 9.5, bold: true, color: { argb: "FF334155" } };
+          const span = Math.max(2, Math.floor(Math.min(totalCols, 16) / 4));
+          cards.forEach((card, i) => {
+            const cStart = 1 + i * span;
+            const cEnd = cStart + span - 1;
+            ws.mergeCells(startRow + 1, cStart, startRow + 1, cEnd);
+            const lbl = ws.getCell(startRow + 1, cStart);
+            lbl.value = card.label;
+            lbl.font = { name: "Arial", size: 8.5, bold: true, color: { argb: "FF64748B" } };
+            lbl.fill = { type: "pattern", pattern: "solid", fgColor: { argb: "FFF8FAFC" } };
+            lbl.border = borderThin;
+            lbl.alignment = { horizontal: "center", vertical: "middle" };
+
+            ws.mergeCells(startRow + 2, cStart, startRow + 2, cEnd);
+            const val = ws.getCell(startRow + 2, cStart);
+            val.value = `${card.qty}${card.cost ? "\n" + card.cost : ""}`;
+            val.font = { name: "Arial", size: 10.5, bold: true, color: { argb: "FF1E3A8A" } };
+            val.fill = { type: "pattern", pattern: "solid", fgColor: { argb: "FFFFFFFF" } };
+            val.border = borderThin;
+            val.alignment = { horizontal: "center", vertical: "middle", wrapText: true };
+          });
+          ws.getRow(startRow + 2).height = 30;
+        };
+        drawRow(7, "TRẠM NHIÊN LIỆU", [
+          { label: "Tồn đầu tháng", qty: frFmt(kpi.openStock) + " L", cost: kpi.openCost ? frFmtMoney(kpi.openCost) + " đ" : "" },
+          { label: "Nhập trong tháng", qty: frFmt(kpi.importQty) + " L", cost: kpi.importCost ? frFmtMoney(kpi.importCost) + " đ" : "" },
+          { label: "Tổng xuất", qty: frFmt(kpi.exportTotal) + " L", cost: kpi.exportCost ? frFmtMoney(kpi.exportCost) + " đ" : "" },
+          { label: "Tồn cuối tháng", qty: frFmt(kpi.closeStock) + " L", cost: kpi.closeCost ? frFmtMoney(kpi.closeCost) + " đ" : "" }
+        ]);
+        drawRow(11, "MÁY PHÁT ĐIỆN", [
+          { label: "Tồn đầu tháng", qty: frFmt(gen.openStock || 0) + " L", cost: gen.openCost ? frFmtMoney(gen.openCost) + " đ" : "" },
+          { label: "Nhập trong tháng", qty: frFmt(gen.importQty || 0) + " L", cost: gen.importCost ? frFmtMoney(gen.importCost) + " đ" : "" },
+          { label: "Tiêu hao trong tháng", qty: frFmt(gen.exportTotal || 0) + " L", cost: gen.exportCost ? frFmtMoney(gen.exportCost) + " đ" : "" },
+          { label: "Tồn cuối tháng", qty: frFmt(gen.closeStock || 0) + " L", cost: gen.closeCost ? frFmtMoney(gen.closeCost) + " đ" : "" }
+        ]);
+      };
+
+      // --- SHEET 1: BÁO CÁO XUẤT NHẬP NHIÊN LIỆU ---
+      const daysCount = FR_DATA.daysInMonth;
+      const totalCols1 = 4 + daysCount + 1;
+      const ws1 = wb.addWorksheet("Báo cáo nhiên liệu", { views: [{ showGridLines: true }] });
+      drawCompanyHeader(ws1, "BÁO CÁO XUẤT NHẬP NHIÊN LIỆU", `THÁNG ${FR_DATA.monthNum}-${FR_DATA.year}`, totalCols1);
+      drawKpiBlocks(ws1, totalCols1);
+
+      const customHeaders = Array.isArray(FR_DATA.dayHeaders) ? FR_DATA.dayHeaders : [];
+      const customWeekends = Array.isArray(FR_DATA.dayWeekends) ? FR_DATA.dayWeekends : [];
+      const frHeadVals = ["STT", "Phương tiện", FR_DATA.woHeader || "WT", "Tổng"];
+      for (let d = 1; d <= daysCount; d++) frHeadVals.push(customHeaders[d - 1] || d);
+      frHeadVals.push("Thành tiền");
+
+      const rHead = ws1.getRow(15);
+      rHead.values = frHeadVals; rHead.height = 24;
+      rHead.eachCell((cell, colNumber) => {
+        const dIdx = colNumber - 5;
+        const isWeekend = dIdx >= 0 && dIdx < daysCount && customWeekends[dIdx];
+        cell.font = { name: "Arial", size: 9, bold: true, color: { argb: isWeekend ? "FFDC2626" : "FF0F172A" } };
+        cell.fill = { type: "pattern", pattern: "solid", fgColor: { argb: isWeekend ? "FFFEE2E2" : "FFE9EEF6" } };
+        cell.alignment = { horizontal: "center", vertical: "middle", wrapText: true };
         cell.border = borderThin;
-        if (colNumber === 1) cell.alignment = { horizontal: "center", vertical: "middle" };
-        else if (colNumber === 3) cell.alignment = { horizontal: "center", vertical: "middle", wrapText: true };
-        else if (colNumber === 2) cell.alignment = { horizontal: "left", vertical: "middle" };
-        else { cell.alignment = { horizontal: "right", vertical: "middle" }; cell.numFmt = "#,##0"; }
       });
-    });
 
-    ws1.getColumn(1).width = 5;
-    ws1.getColumn(2).width = 16;
-    ws1.getColumn(3).width = 11.5;
-    ws1.getColumn(4).width = 9;
-    for (let c = 5; c < 5 + daysCount; c++) ws1.getColumn(c).width = 6;
-    ws1.getColumn(5 + daysCount).width = 14;
-
-    // --- SHEET 2: TIÊU THỤ NHIÊN LIỆU ---
-    const consDates = Array.isArray(consRawData.dates) ? consRawData.dates : [];
-    const consTotals = Array.isArray(consRawData.totals) ? consRawData.totals : [];
-    const consRows = Array.isArray(consRawData.rows) ? consRawData.rows : [];
-    const maxConsCols = Math.max(consDates.length, consTotals.length);
-    const activeConsCols = [];
-    for (let i = 0; i < maxConsCols; i++) {
-      if (isConsValNotEmpty(consTotals[i]) || consRows.some(r => isConsValNotEmpty(r?.[i + 3]))) activeConsCols.push(i);
-    }
-
-    const totalCols2 = 3 + activeConsCols.length;
-    const ws2 = wb.addWorksheet("Tiêu thụ nhiên liệu", { views: [{ showGridLines: true }] });
-    drawCompanyHeader(ws2, "BÁO CÁO TIÊU THỤ NHIÊN LIỆU CHI TIẾT", `THÁNG ${FR_DATA.monthNum}-${FR_DATA.year}`, Math.max(totalCols2, 16));
-    drawKpiBlocks(ws2, Math.max(totalCols2, 16));
-
-    const crHead = ws2.getRow(15);
-    crHead.values = ["STT", "Phương tiện", "Chỉ số", ...activeConsCols.map(i => consDates[i] || "")];
-    crHead.height = 22;
-    crHead.eachCell((cell) => {
-      cell.font = { name: "Arial", size: 9, bold: true, color: { argb: "FFFFFFFF" } };
-      cell.fill = { type: "pattern", pattern: "solid", fgColor: { argb: "FF0F4C81" } };
-      cell.alignment = { horizontal: "center", vertical: "middle" };
-      cell.border = borderThin;
-    });
-
-    const crTot = ws2.getRow(16);
-    crTot.values = ["", "TỔNG NGÀY", "Lít", ...activeConsCols.map(i => consTotals[i] || "")];
-    crTot.eachCell((cell, colNumber) => {
-      cell.font = { name: "Arial", size: 9, bold: true, color: { argb: "FF166534" } };
-      cell.fill = { type: "pattern", pattern: "solid", fgColor: { argb: "FFDCFCE7" } };
-      cell.alignment = { horizontal: colNumber === 2 ? "left" : "right", vertical: "middle" };
-      cell.border = borderThin;
-    });
-
-    consRows.forEach((r, idx) => {
-      const lbl = String(r[2] || "").trim().toLowerCase();
-      let bgHex = "FFFFFFFF";
-      if (lbl.includes("wt")) bgHex = "FFF3E8FF";
-      else if (lbl.includes("giờ") || lbl.includes("gio")) bgHex = "FFEFF6FF";
-      else if (lbl.includes("km")) bgHex = "FFFEFCE8";
-
-      const row = ws2.getRow(17 + idx);
-      row.values = [r[0] || "", r[1] || "", r[2] || "", ...activeConsCols.map(i => r[i + 3] || "")];
-      row.eachCell({ includeEmpty: true }, (cell, colNumber) => {
-        cell.font = { name: "Arial", size: 8.5, color: { argb: "FF1E293B" } };
-        cell.fill = { type: "pattern", pattern: "solid", fgColor: { argb: bgHex } };
+      const totals = Array.isArray(FR_DATA.dailyTotals) ? FR_DATA.dailyTotals : [];
+      const totalDaySum = totals.reduce((a, v) => a + (Number(v) || 0), 0);
+      const totalCostAJ = Number(FR_DATA.totalCostAJ) || (FR_DATA.rows || []).reduce((a, r) => a + (Number(r.costAJ) || 0), 0);
+      const rSum = ws1.getRow(16);
+      rSum.values = ["", "Tổng", "", totalDaySum || "", ...totals.slice(0, daysCount).map(v => Number(v) || ""), totalCostAJ || ""];
+      rSum.eachCell((cell, colNumber) => {
+        cell.font = { name: "Arial", size: 9, bold: true, color: { argb: "FF0F4C81" } };
+        cell.fill = { type: "pattern", pattern: "solid", fgColor: { argb: "FFF1F5F9" } };
         cell.border = borderThin;
-        cell.alignment = { horizontal: colNumber <= 2 ? "left" : (colNumber === 3 ? "center" : "right"), vertical: "middle" };
+        if (colNumber >= 4) cell.numFmt = "#,##0";
+        cell.alignment = { horizontal: colNumber === 2 ? "left" : "right", vertical: "middle" };
       });
-    });
 
-    ws2.getColumn(1).width = 5; ws2.getColumn(2).width = 14; ws2.getColumn(3).width = 8;
-    for (let c = 4; c <= totalCols2; c++) ws2.getColumn(c).width = 8;
+      (FR_DATA.rows || []).forEach((r, idx) => {
+        const row = ws1.getRow(17 + idx);
+        row.values = [
+          idx + 1, r.name, String(r.wt || "").replace(/;/g, ";\n"),
+          r.totalD === "" ? "" : Number(r.totalD),
+          ...(r.days || []).map(v => v === "" ? "" : Number(v)),
+          r.costAJ ? Number(r.costAJ) : ""
+        ];
+        row.eachCell({ includeEmpty: true }, (cell, colNumber) => {
+          cell.font = { name: "Arial", size: 9, color: { argb: "FF1E293B" } };
+          cell.border = borderThin;
+          if (colNumber === 1) cell.alignment = { horizontal: "center", vertical: "middle" };
+          else if (colNumber === 3) cell.alignment = { horizontal: "center", vertical: "middle", wrapText: true };
+          else if (colNumber === 2) cell.alignment = { horizontal: "left", vertical: "middle" };
+          else { cell.alignment = { horizontal: "right", vertical: "middle" }; cell.numFmt = "#,##0"; }
+        });
+      });
 
-    // --- SHEET 3: DASHBOARD (BIỂU ĐỒ TỔNG HỢP NĂM) ---
-    if (summaryData) {
-      const ws3 = wb.addWorksheet("Dashboard (Năm)", { views: [{ showGridLines: true }] });
-      drawCompanyHeader(ws3, "BIỂU ĐỒ TỔNG HỢP TIÊU THỤ NHIÊN LIỆU", `NĂM ${summaryData.year}`, 15);
+      ws1.getColumn(1).width = 5;
+      ws1.getColumn(2).width = 16;
+      ws1.getColumn(3).width = 11.5;
+      ws1.getColumn(4).width = 9;
+      for (let c = 5; c < 5 + daysCount; c++) ws1.getColumn(c).width = 6;
+      ws1.getColumn(5 + daysCount).width = 14;
 
-      const charts = renderDashboardChartsPng(summaryData);
-      const barId = wb.addImage({ base64: charts.barPng, extension: "png" });
-      const pieId = wb.addImage({ base64: charts.piePng, extension: "png" });
-      ws3.addImage(barId, { tl: { col: 0.2, row: 6.2 }, ext: { width: 660, height: 260 } });
-      ws3.addImage(pieId, { tl: { col: 8.4, row: 6.2 }, ext: { width: 400, height: 260 } });
+      // --- SHEET 2: TIÊU THỤ NHIÊN LIỆU ---
+      const consDates = Array.isArray(consRawData?.dates) ? consRawData.dates : [];
+      const consTotals = Array.isArray(consRawData?.totals) ? consRawData.totals : [];
+      const consRows = Array.isArray(consRawData?.rows) ? consRawData.rows : [];
+      const maxConsCols = Math.max(consDates.length, consTotals.length);
+      const activeConsCols = [];
+      for (let i = 0; i < maxConsCols; i++) {
+        if (isConsValNotEmpty(consTotals[i]) || consRows.some(r => isConsValNotEmpty(r?.[i + 3]))) activeConsCols.push(i);
+      }
+      const filteredConsRows = getActiveConsRows(consRows, activeConsCols);
 
-      // Bảng tổng hợp theo nhóm ở dưới biểu đồ (dòng 21)
-      const gHead = ws3.getRow(21);
-      gHead.values = ["Nhóm", "Mô tả", ...(summaryData.months || []), "Tổng năm"];
-      gHead.height = 22;
-      gHead.eachCell((cell) => {
+      const totalCols2 = 3 + activeConsCols.length;
+      const ws2 = wb.addWorksheet("Tiêu thụ nhiên liệu", { views: [{ showGridLines: true }] });
+      drawCompanyHeader(ws2, "BÁO CÁO TIÊU THỤ NHIÊN LIỆU CHI TIẾT", `THÁNG ${FR_DATA.monthNum}-${FR_DATA.year}`, Math.max(totalCols2, 16));
+      drawKpiBlocks(ws2, Math.max(totalCols2, 16));
+
+      const crHead = ws2.getRow(15);
+      crHead.values = ["STT", "Phương tiện", "Chỉ số", ...activeConsCols.map(i => consDates[i] || "")];
+      crHead.height = 22;
+      crHead.eachCell((cell) => {
         cell.font = { name: "Arial", size: 9, bold: true, color: { argb: "FFFFFFFF" } };
         cell.fill = { type: "pattern", pattern: "solid", fgColor: { argb: "FF0F4C81" } };
         cell.alignment = { horizontal: "center", vertical: "middle" };
         cell.border = borderThin;
       });
 
-      const grpOrder = summaryData.groupOrder || ["TT","RTG","RS+EH","Other","EG","FL"];
-      const grpLabels = summaryData.groupLabels || {};
-      grpOrder.forEach((g, idx) => {
-        const mArr = new Array(12).fill(0);
-        (summaryData.vehicles || []).filter(v => v.group === g).forEach(v => {
-          (v.months || []).forEach((val, m) => mArr[m] += Number(val) || 0);
+      const crTot = ws2.getRow(16);
+      crTot.values = ["", "TỔNG NGÀY", "Lít", ...activeConsCols.map(i => consTotals[i] || "")];
+      crTot.eachCell((cell, colNumber) => {
+        cell.font = { name: "Arial", size: 9, bold: true, color: { argb: "FF166534" } };
+        cell.fill = { type: "pattern", pattern: "solid", fgColor: { argb: "FFDCFCE7" } };
+        cell.alignment = { horizontal: colNumber === 2 ? "left" : "right", vertical: "middle" };
+        cell.border = borderThin;
+      });
+
+      filteredConsRows.forEach((r, idx) => {
+        const lbl = String(r[2] || "").trim().toLowerCase();
+        let bgHex = "FFFFFFFF";
+        if (lbl.includes("wt")) bgHex = "FFF3E8FF";
+        else if (lbl.includes("giờ") || lbl.includes("gio")) bgHex = "FFEFF6FF";
+        else if (lbl.includes("km")) bgHex = "FFFEFCE8";
+
+        const row = ws2.getRow(17 + idx);
+        row.values = [r[0] || "", r[1] || "", r[2] || "", ...activeConsCols.map(i => r[i + 3] || "")];
+        row.eachCell({ includeEmpty: true }, (cell, colNumber) => {
+          cell.font = { name: "Arial", size: 8.5, color: { argb: "FF1E293B" } };
+          cell.fill = { type: "pattern", pattern: "solid", fgColor: { argb: bgHex } };
+          cell.border = borderThin;
+          cell.alignment = { horizontal: colNumber <= 2 ? "left" : (colNumber === 3 ? "center" : "right"), vertical: "middle" };
         });
-        const gSum = mArr.reduce((a, b) => a + b, 0);
-        const row = ws3.getRow(22 + idx);
-        row.values = [g, grpLabels[g] || g, ...mArr, gSum];
-        row.eachCell((cell, colNumber) => {
-          cell.font = { name: "Arial", size: 9, color: { argb: "FF1E293B" } };
+      });
+
+      ws2.getColumn(1).width = 5; ws2.getColumn(2).width = 14; ws2.getColumn(3).width = 8;
+      for (let c = 4; c <= totalCols2; c++) ws2.getColumn(c).width = 8;
+
+      // --- SHEET 3: DASHBOARD (BIỂU ĐỒ TỔNG HỢP NĂM) ---
+      if (summaryData) {
+        const ws3 = wb.addWorksheet("Dashboard (Năm)", { views: [{ showGridLines: true }] });
+        drawCompanyHeader(ws3, "BIỂU ĐỒ TỔNG HỢP TIÊU THỤ NHIÊN LIỆU", `NĂM ${summaryData.year}`, 15);
+
+        const charts = renderDashboardChartsPng(summaryData);
+        const barId = wb.addImage({ base64: charts.barPng, extension: "png" });
+        const pieId = wb.addImage({ base64: charts.piePng, extension: "png" });
+        ws3.addImage(barId, { tl: { col: 0.2, row: 6.2 }, ext: { width: 660, height: 260 } });
+        ws3.addImage(pieId, { tl: { col: 8.4, row: 6.2 }, ext: { width: 400, height: 260 } });
+
+        const gHead = ws3.getRow(21);
+        gHead.values = ["Nhóm", "Mô tả", ...(summaryData.months || []), "Tổng năm"];
+        gHead.height = 22;
+        gHead.eachCell((cell) => {
+          cell.font = { name: "Arial", size: 9, bold: true, color: { argb: "FFFFFFFF" } };
+          cell.fill = { type: "pattern", pattern: "solid", fgColor: { argb: "FF0F4C81" } };
+          cell.alignment = { horizontal: "center", vertical: "middle" };
+          cell.border = borderThin;
+        });
+
+        const grpOrder = summaryData.groupOrder || ["TT","RTG","RS+EH","Other","EG","FL"];
+        const grpLabels = summaryData.groupLabels || {};
+        grpOrder.forEach((g, idx) => {
+          const mArr = new Array(12).fill(0);
+          (summaryData.vehicles || []).filter(v => v.group === g).forEach(v => {
+            (v.months || []).forEach((val, m) => mArr[m] += Number(val) || 0);
+          });
+          const gSum = mArr.reduce((a, b) => a + b, 0);
+          const row = ws3.getRow(22 + idx);
+          row.values = [g, grpLabels[g] || g, ...mArr, gSum];
+          row.eachCell((cell, colNumber) => {
+            cell.font = { name: "Arial", size: 9, color: { argb: "FF1E293B" } };
+            cell.border = borderThin;
+            if (colNumber >= 3) { cell.numFmt = "#,##0"; cell.alignment = { horizontal: "right", vertical: "middle" }; }
+            else cell.alignment = { horizontal: colNumber === 1 ? "center" : "left", vertical: "middle" };
+          });
+        });
+
+        const tRow = ws3.getRow(22 + grpOrder.length);
+        tRow.values = ["TỔNG", "Tổng cộng (Lít)", ...charts.monthTotals, charts.grandTotal];
+        tRow.eachCell((cell, colNumber) => {
+          cell.font = { name: "Arial", size: 9, bold: true, color: { argb: "FF0F4C81" } };
+          cell.fill = { type: "pattern", pattern: "solid", fgColor: { argb: "FFF1F5F9" } };
           cell.border = borderThin;
           if (colNumber >= 3) { cell.numFmt = "#,##0"; cell.alignment = { horizontal: "right", vertical: "middle" }; }
-          else cell.alignment = { horizontal: colNumber === 1 ? "center" : "left", vertical: "middle" };
+          else cell.alignment = { horizontal: "center", vertical: "middle" };
         });
-      });
 
-      const tRow = ws3.getRow(22 + grpOrder.length);
-      tRow.values = ["TỔNG", "Tổng cộng (Lít)", ...charts.monthTotals, charts.grandTotal];
-      tRow.eachCell((cell, colNumber) => {
-        cell.font = { name: "Arial", size: 9, bold: true, color: { argb: "FF0F4C81" } };
-        cell.fill = { type: "pattern", pattern: "solid", fgColor: { argb: "FFF1F5F9" } };
-        cell.border = borderThin;
-        if (colNumber >= 3) { cell.numFmt = "#,##0"; cell.alignment = { horizontal: "right", vertical: "middle" }; }
-        else cell.alignment = { horizontal: "center", vertical: "middle" };
-      });
+        ws3.getColumn(1).width = 9;
+        ws3.getColumn(2).width = 34;
+        for (let c = 3; c <= 14; c++) ws3.getColumn(c).width = 9;
+        ws3.getColumn(15).width = 12;
+      }
 
-      ws3.getColumn(1).width = 9;
-      ws3.getColumn(2).width = 34;
-      for (let c = 3; c <= 14; c++) ws3.getColumn(c).width = 9;
-      ws3.getColumn(15).width = 12;
+      const buffer = await wb.xlsx.writeBuffer();
+      const blob = new Blob([buffer], { type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `Bao_Cao_Nhien_Lieu_HHIT_T${FR_DATA.monthNum}_${FR_DATA.year}.xlsx`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 4000);
+    } catch (err) {
+      alert("Lỗi khi xuất Excel: " + err.message);
+    } finally {
+      if (frMeta) frMeta.textContent = oldFrText;
+      if (consMeta) consMeta.textContent = oldConsText;
     }
-
-    const buffer = await wb.xlsx.writeBuffer();
-    const blob = new Blob([buffer], { type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = `Bao_Cao_Nhien_Lieu_HHIT_T${FR_DATA.monthNum}_${FR_DATA.year}.xlsx`;
-    document.body.appendChild(a);
-    a.click();
-    document.body.removeChild(a);
-    setTimeout(() => URL.revokeObjectURL(url), 4000);
-  } catch (err) {
-    alert("Lỗi khi xuất Excel: " + err.message);
-  } finally {
-    if (frMeta) frMeta.textContent = oldFrText;
-    if (consMeta) consMeta.textContent = oldConsText;
   }
-}
 
-// ===== 2. XUẤT PDF (.PDF) ĐỦ 3 PHẦN: BÁO CÁO + TIÊU THỤ + DASHBOARD (MỖI PHẦN 1 TRANG) =====
-async function exportCombinedReportPDF() {
-  if (!FR_DATA) await loadFuelReportData();
-  if (!FR_DATA) {
-    alert("Không có dữ liệu Báo cáo nhiên liệu để xuất PDF!");
-    return;
-  }
-  if (!consRawData) {
-    const sel = document.getElementById("consSheetSelect");
-    if (!sel || sel.options.length === 0) await initConsumptionTab();
-    else await loadConsumptionMatrix();
-  }
-  const summaryData = await ensureSummaryDataForExport(FR_DATA.year);
+  // ===== 2. XUẤT PDF (.PDF) ĐỦ 3 PHẦN: BÁO CÁO + TIÊU THỤ + DASHBOARD (MỖI PHẦN 1 TRANG) =====
+  async function exportCombinedReportPDF() {
+    const frMeta = document.getElementById("frMetaText");
+    const consMeta = document.getElementById("consUpdated");
+    const oldFrText = frMeta ? frMeta.textContent : "";
+    const oldConsText = consMeta ? consMeta.textContent : "";
+    if (frMeta) frMeta.textContent = "⏳ Đang chuẩn bị dữ liệu PDF (3 phần)...";
+    if (consMeta) consMeta.textContent = "⏳ Đang chuẩn bị dữ liệu PDF (3 phần)...";
 
-  const kpi = FR_DATA.kpi || {};
-  const gen = kpi.gen || {};
-  const daysCount = FR_DATA.daysInMonth;
-  const customHeaders = Array.isArray(FR_DATA.dayHeaders) ? FR_DATA.dayHeaders : [];
-  const customWeekends = Array.isArray(FR_DATA.dayWeekends) ? FR_DATA.dayWeekends : [];
-  const totals = Array.isArray(FR_DATA.dailyTotals) ? FR_DATA.dailyTotals : [];
-  const totalDaySum = totals.reduce((a, v) => a + (Number(v) || 0), 0);
-  const totalCostAJ = Number(FR_DATA.totalCostAJ) || (FR_DATA.rows || []).reduce((a, r) => a + (Number(r.costAJ) || 0), 0);
+    try {
+      const win = window.open("", "_blank");
+      if (!win) {
+        alert("Trình duyệt đang chặn cửa sổ bật lên (popup). Vui lòng cho phép popup cho trang này!");
+        return;
+      }
+      win.document.write("<p style='font-family:Arial;padding:20px;'>⏳ Đang tổng hợp Báo cáo Xuất Nhập, Tiêu Thụ &amp; Dashboard năm...</p>");
 
-  const headerHtml = (title, subTitle) => `
-    <div class="hdr">
-      <div>${HHIT_LOGO_SVG}</div>
-      <div>
-        <div class="co-name">CÔNG TY CẢNG CONTAINER QUỐC TẾ HATECO HẢI PHÒNG</div>
-        <div class="co-addr">Bến số 5, số 6 khu bến cảng Lạch Huyện, thị trấn Cát Hải, huyện Cát Hải, TP. Hải Phòng, Việt Nam</div>
-      </div>
-    </div>
-    <div class="title"><h2>${title}</h2><div>${subTitle}</div></div>`;
+      if (!FR_DATA) await loadFuelReportData();
+      if (!FR_DATA) {
+        win.close();
+        alert("Không có dữ liệu Báo cáo nhiên liệu để xuất PDF!");
+        return;
+      }
 
-  const cardHtml = (label, qty, cost) => `
-    <div style="flex:1; border:1px solid #cbd5e1; border-radius:6px; padding:6px 10px; background:#fff;">
-      <div style="font-size:9px; color:#64748b; font-weight:700;">${label}</div>
-      <div style="font-size:13px; color:#1e3a8a; font-weight:700; margin-top:2px;">${frFmt(qty || 0)} L</div>
-      ${cost ? `<div style="font-size:9px; color:#0f766e; font-weight:600;">${frFmtMoney(cost)} đ</div>` : ""}
-    </div>`;
+      if (!consRawData || !Array.isArray(consRawData.rows) || consRawData.rows.length === 0) {
+        const sel = document.getElementById("consSheetSelect");
+        if (!sel || sel.options.length === 0) await initConsumptionTab();
+        else await loadConsumptionMatrix();
+      }
 
-  const kpiHtml = `
-    <div class="kpi-lbl">Trạm nhiên liệu</div>
-    <div class="kpi-row">
-      ${cardHtml("Tồn đầu tháng", kpi.openStock, kpi.openCost)}
-      ${cardHtml("Nhập trong tháng", kpi.importQty, kpi.importCost)}
-      ${cardHtml("Tổng xuất", kpi.exportTotal, kpi.exportCost)}
-      ${cardHtml("Tồn cuối tháng", kpi.closeStock, kpi.closeCost)}
-    </div>
-    <div class="kpi-lbl">Máy phát điện</div>
-    <div class="kpi-row">
-      ${cardHtml("Tồn đầu tháng", gen.openStock, gen.openCost)}
-      ${cardHtml("Nhập trong tháng", gen.importQty, gen.importCost)}
-      ${cardHtml("Tiêu hao trong tháng", gen.exportTotal, gen.exportCost)}
-      ${cardHtml("Tồn cuối tháng", gen.closeStock, gen.closeCost)}
-    </div>`;
+      const summaryData = await ensureSummaryDataForExport(FR_DATA.year);
 
-  // Trang 1: Báo cáo xuất nhập nhiên liệu
-  let thDays = "", tdTotals = "";
-  for (let d = 1; d <= daysCount; d++) {
-    const isWe = customWeekends[d - 1];
-    thDays += `<th style="${isWe ? "background:#fee2e2;color:#dc2626;" : ""}">${customHeaders[d - 1] || d}</th>`;
-    const v = Number(totals[d - 1]) || 0;
-    tdTotals += `<td style="text-align:right;font-weight:700;color:#0f4c81;background:#f1f5f9;">${v > 0 ? frFmt(v) : ""}</td>`;
-  }
-  const rowsHtml = getFrFilteredRows().map((r, i) => `
-    <tr>
-      <td style="text-align:center;">${i + 1}</td>
-      <td style="text-align:left;font-weight:600;">${r.name}</td>
-      <td class="wt-col">${String(r.wt || "").replace(/;/g, ";<br>")}</td>
-      <td style="text-align:right;font-weight:700;color:#1e3a8a;">${frFmt(r.totalD)}</td>
-      ${(r.days || []).map(v => `<td style="text-align:right;">${v === "" ? "" : frFmt(v)}</td>`).join("")}
-      <td style="text-align:right;">${r.costAJ ? frFmtMoney(r.costAJ) : ""}</td>
-    </tr>`).join("");
+      // Lọc bỏ các xe không phát sinh ở Trang 2 (Tiêu thụ nhiên liệu)
+      const consDates = Array.isArray(consRawData?.dates) ? consRawData.dates : [];
+      const consTotals = Array.isArray(consRawData?.totals) ? consRawData.totals : [];
+      const consRows = Array.isArray(consRawData?.rows) ? consRawData.rows : [];
+      const maxConsCols = Math.max(consDates.length, consTotals.length);
+      const activeConsCols = [];
+      for (let i = 0; i < maxConsCols; i++) {
+        if (isConsValNotEmpty(consTotals[i]) || consRows.some(r => isConsValNotEmpty(r?.[i + 3]))) activeConsCols.push(i);
+      }
+      const filteredConsRows = getActiveConsRows(consRows, activeConsCols);
 
-  // Trang 2: Tiêu thụ nhiên liệu chi tiết
-  const consDates = Array.isArray(consRawData?.dates) ? consRawData.dates : [];
-  const consTotals = Array.isArray(consRawData?.totals) ? consRawData.totals : [];
-  const consRows = Array.isArray(consRawData?.rows) ? consRawData.rows : [];
-  const maxConsCols = Math.max(consDates.length, consTotals.length);
-  const activeConsCols = [];
-  for (let i = 0; i < maxConsCols; i++) {
-    if (isConsValNotEmpty(consTotals[i]) || consRows.some(r => isConsValNotEmpty(r?.[i + 3]))) activeConsCols.push(i);
-  }
-  const consPageHtml = `
-    <div class="page-break"></div>
-    ${headerHtml("BÁO CÁO TIÊU THỤ NHIÊN LIỆU CHI TIẾT", `THÁNG ${FR_DATA.monthNum}-${FR_DATA.year}`)}
-    <table>
-      <thead>
+      const kpi = FR_DATA.kpi || {};
+      const gen = kpi.gen || {};
+      const daysCount = FR_DATA.daysInMonth;
+      const customHeaders = Array.isArray(FR_DATA.dayHeaders) ? FR_DATA.dayHeaders : [];
+      const customWeekends = Array.isArray(FR_DATA.dayWeekends) ? FR_DATA.dayWeekends : [];
+      const totals = Array.isArray(FR_DATA.dailyTotals) ? FR_DATA.dailyTotals : [];
+      const totalDaySum = totals.reduce((a, v) => a + (Number(v) || 0), 0);
+      const totalCostAJ = Number(FR_DATA.totalCostAJ) || (FR_DATA.rows || []).reduce((a, r) => a + (Number(r.costAJ) || 0), 0);
+
+      const headerHtml = (title, subTitle) => `
+        <div class="hdr">
+          <div>${HHIT_LOGO_SVG}</div>
+          <div>
+            <div class="co-name">CÔNG TY CẢNG CONTAINER QUỐC TẾ HATECO HẢI PHÒNG</div>
+            <div class="co-addr">Bến số 5, số 6 khu bến cảng Lạch Huyện, thị trấn Cát Hải, huyện Cát Hải, TP. Hải Phòng, Việt Nam</div>
+          </div>
+        </div>
+        <div class="title"><h2>${title}</h2><div>${subTitle}</div></div>`;
+
+      const cardHtml = (label, qty, cost) => `
+        <div style="flex:1; border:1px solid #cbd5e1; border-radius:6px; padding:6px 10px; background:#fff;">
+          <div style="font-size:9px; color:#64748b; font-weight:700;">${label}</div>
+          <div style="font-size:13px; color:#1e3a8a; font-weight:700; margin-top:2px;">${frFmt(qty || 0)} L</div>
+          ${cost ? `<div style="font-size:9px; color:#0f766e; font-weight:600;">${frFmtMoney(cost)} đ</div>` : ""}
+        </div>`;
+
+      const kpiHtml = `
+        <div class="kpi-lbl">Trạm nhiên liệu</div>
+        <div class="kpi-row">
+          ${cardHtml("Tồn đầu tháng", kpi.openStock, kpi.openCost)}
+          ${cardHtml("Nhập trong tháng", kpi.importQty, kpi.importCost)}
+          ${cardHtml("Tổng xuất", kpi.exportTotal, kpi.exportCost)}
+          ${cardHtml("Tồn cuối tháng", kpi.closeStock, kpi.closeCost)}
+        </div>
+        <div class="kpi-lbl">Máy phát điện</div>
+        <div class="kpi-row">
+          ${cardHtml("Tồn đầu tháng", gen.openStock, gen.openCost)}
+          ${cardHtml("Nhập trong tháng", gen.importQty, gen.importCost)}
+          ${cardHtml("Tiêu hao trong tháng", gen.exportTotal, gen.exportCost)}
+          ${cardHtml("Tồn cuối tháng", gen.closeStock, gen.closeCost)}
+        </div>`;
+
+      // Trang 1: Báo cáo xuất nhập nhiên liệu
+      let thDays = "", tdTotals = "";
+      for (let d = 1; d <= daysCount; d++) {
+        const isWe = customWeekends[d - 1];
+        thDays += `<th style="${isWe ? "background:#fee2e2;color:#dc2626;" : ""}">${customHeaders[d - 1] || d}</th>`;
+        const v = Number(totals[d - 1]) || 0;
+        tdTotals += `<td style="text-align:right;font-weight:700;color:#0f4c81;background:#f1f5f9;">${v > 0 ? frFmt(v) : ""}</td>`;
+      }
+      const rowsHtml = getFrFilteredRows().map((r, i) => `
         <tr>
-          <th style="width:22px;background:#0f4c81;color:#fff;">STT</th>
-          <th style="width:68px;background:#0f4c81;color:#fff;">Phương tiện</th>
-          <th style="width:32px;background:#0f4c81;color:#fff;">Chỉ số</th>
-          ${activeConsCols.map(i => `<th style="background:#0f4c81;color:#fff;">${consDates[i] || ""}</th>`).join("")}
-        </tr>
-        <tr>
-          <td colspan="2" style="background:#dcfce7;font-weight:700;color:#166534;">TỔNG NGÀY</td>
-          <td style="text-align:center;background:#dcfce7;font-weight:700;color:#166534;">Lít</td>
-          ${activeConsCols.map(i => `<td style="text-align:right;background:#dcfce7;font-weight:700;color:#166534;">${consTotals[i] || ""}</td>`).join("")}
-        </tr>
-      </thead>
-      <tbody>
-        ${consRows.map(r => {
-          const lbl = String(r[2] || "").trim().toLowerCase();
-          let bg = "#fff";
-          if (lbl.includes("wt")) bg = "#f3e8ff";
-          else if (lbl.includes("giờ") || lbl.includes("gio")) bg = "#eff6ff";
-          else if (lbl.includes("km")) bg = "#fefce8";
-          return `<tr style="background:${bg};">
-            <td style="text-align:center;">${r[0] || ""}</td>
-            <td style="text-align:left;font-weight:600;">${r[1] || ""}</td>
-            <td style="text-align:center;">${r[2] || ""}</td>
-            ${activeConsCols.map(i => `<td style="text-align:right;">${r[i + 3] || ""}</td>`).join("")}
+          <td style="text-align:center;">${i + 1}</td>
+          <td style="text-align:left;font-weight:600;">${r.name}</td>
+          <td class="wt-col">${String(r.wt || "").replace(/;/g, ";<br>")}</td>
+          <td style="text-align:right;font-weight:700;color:#1e3a8a;">${frFmt(r.totalD)}</td>
+          ${(r.days || []).map(v => `<td style="text-align:right;">${v === "" ? "" : frFmt(v)}</td>`).join("")}
+          <td style="text-align:right;">${r.costAJ ? frFmtMoney(r.costAJ) : ""}</td>
+        </tr>`).join("");
+
+      // Trang 2: Tiêu thụ nhiên liệu chi tiết (đã lọc bỏ xe không phát sinh)
+      const consPageHtml = `
+        <div class="page-break"></div>
+        ${headerHtml("BÁO CÁO TIÊU THỤ NHIÊN LIỆU CHI TIẾT", `THÁNG ${FR_DATA.monthNum}-${FR_DATA.year}`)}
+        <table>
+          <thead>
+            <tr>
+              <th style="width:22px;background:#0f4c81;color:#fff;">STT</th>
+              <th style="width:68px;background:#0f4c81;color:#fff;">Phương tiện</th>
+              <th style="width:32px;background:#0f4c81;color:#fff;">Chỉ số</th>
+              ${activeConsCols.map(i => `<th style="background:#0f4c81;color:#fff;">${consDates[i] || ""}</th>`).join("")}
+            </tr>
+            <tr>
+              <td colspan="2" style="background:#dcfce7;font-weight:700;color:#166534;">TỔNG NGÀY</td>
+              <td style="text-align:center;background:#dcfce7;font-weight:700;color:#166534;">Lít</td>
+              ${activeConsCols.map(i => `<td style="text-align:right;background:#dcfce7;font-weight:700;color:#166534;">${consTotals[i] || ""}</td>`).join("")}
+            </tr>
+          </thead>
+          <tbody>
+            ${filteredConsRows.map(r => {
+              const lbl = String(r[2] || "").trim().toLowerCase();
+              let bg = "#fff";
+              if (lbl.includes("wt")) bg = "#f3e8ff";
+              else if (lbl.includes("giờ") || lbl.includes("gio")) bg = "#eff6ff";
+              else if (lbl.includes("km")) bg = "#fefce8";
+              return `<tr style="background:${bg};">
+                <td style="text-align:center;">${r[0] || ""}</td>
+                <td style="text-align:left;font-weight:600;">${r[1] || ""}</td>
+                <td style="text-align:center;">${r[2] || ""}</td>
+                ${activeConsCols.map(i => `<td style="text-align:right;">${r[i + 3] || ""}</td>`).join("")}
+              </tr>`;
+            }).join("")}
+          </tbody>
+        </table>`;
+
+      // Trang 3: Dashboard (Biểu đồ tổng hợp Năm)
+      let dashPageHtml = "";
+      if (summaryData) {
+        const charts = renderDashboardChartsPng(summaryData);
+        const grpOrder = summaryData.groupOrder || ["TT","RTG","RS+EH","Other","EG","FL"];
+        const grpLabels = summaryData.groupLabels || {};
+        const grpRowsHtml = grpOrder.map(g => {
+          const mArr = new Array(12).fill(0);
+          (summaryData.vehicles || []).filter(v => v.group === g).forEach(v => {
+            (v.months || []).forEach((val, m) => mArr[m] += Number(val) || 0);
+          });
+          const gSum = mArr.reduce((a, b) => a + b, 0);
+          return `<tr>
+            <td style="text-align:center;font-weight:700;">${g}</td>
+            <td style="text-align:left;">${grpLabels[g] || g}</td>
+            ${mArr.map(v => `<td style="text-align:right;">${v > 0 ? frFmt(v) : ""}</td>`).join("")}
+            <td style="text-align:right;font-weight:700;color:#0f4c81;">${gSum > 0 ? frFmt(gSum) : ""}</td>
           </tr>`;
-        }).join("")}
-      </tbody>
-    </table>`;
+        }).join("");
 
-  // Trang 3: Dashboard (Biểu đồ tổng hợp Năm)
-  let dashPageHtml = "";
-  if (summaryData) {
-    const charts = renderDashboardChartsPng(summaryData);
-    const grpOrder = summaryData.groupOrder || ["TT","RTG","RS+EH","Other","EG","FL"];
-    const grpLabels = summaryData.groupLabels || {};
-    const grpRowsHtml = grpOrder.map(g => {
-      const mArr = new Array(12).fill(0);
-      (summaryData.vehicles || []).filter(v => v.group === g).forEach(v => {
-        (v.months || []).forEach((val, m) => mArr[m] += Number(val) || 0);
-      });
-      const gSum = mArr.reduce((a, b) => a + b, 0);
-      return `<tr>
-        <td style="text-align:center;font-weight:700;">${g}</td>
-        <td style="text-align:left;">${grpLabels[g] || g}</td>
-        ${mArr.map(v => `<td style="text-align:right;">${v > 0 ? frFmt(v) : ""}</td>`).join("")}
-        <td style="text-align:right;font-weight:700;color:#0f4c81;">${gSum > 0 ? frFmt(gSum) : ""}</td>
-      </tr>`;
-    }).join("");
+        dashPageHtml = `
+          <div class="page-break"></div>
+          ${headerHtml("BIỂU ĐỒ TỔNG HỢP TIÊU THỤ NHIÊN LIỆU", `NĂM ${summaryData.year}`)}
+          <div style="display:flex; gap:12px; align-items:center; margin:10px 0 12px;">
+            <img src="${charts.barPng}" style="width:62%; border:1px solid #cbd5e1; border-radius:6px;" />
+            <img src="${charts.piePng}" style="width:37%; border:1px solid #cbd5e1; border-radius:6px;" />
+          </div>
+          <table>
+            <thead>
+              <tr>
+                <th style="width:42px;background:#0f4c81;color:#fff;">Nhóm</th>
+                <th style="width:190px;background:#0f4c81;color:#fff;">Mô tả</th>
+                ${(summaryData.months || []).map(m => `<th style="background:#0f4c81;color:#fff;">${m}</th>`).join("")}
+                <th style="width:58px;background:#0f4c81;color:#fff;">Tổng năm</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${grpRowsHtml}
+              <tr style="background:#f1f5f9;font-weight:700;color:#0f4c81;">
+                <td style="text-align:center;">TỔNG</td>
+                <td style="text-align:left;">Tổng cộng (Lít)</td>
+                ${charts.monthTotals.map(v => `<td style="text-align:right;">${v > 0 ? frFmt(v) : ""}</td>`).join("")}
+                <td style="text-align:right;">${frFmt(charts.grandTotal)}</td>
+              </tr>
+            </tbody>
+          </table>`;
+      }
 
-    dashPageHtml = `
-      <div class="page-break"></div>
-      ${headerHtml("BIỂU ĐỒ TỔNG HỢP TIÊU THỤ NHIÊN LIỆU", `NĂM ${summaryData.year}`)}
-      <div style="display:flex; gap:12px; align-items:center; margin:10px 0 12px;">
-        <img src="${charts.barPng}" style="width:62%; border:1px solid #cbd5e1; border-radius:6px;" />
-        <img src="${charts.piePng}" style="width:37%; border:1px solid #cbd5e1; border-radius:6px;" />
-      </div>
-      <table>
-        <thead>
-          <tr>
-            <th style="width:42px;background:#0f4c81;color:#fff;">Nhóm</th>
-            <th style="width:190px;background:#0f4c81;color:#fff;">Mô tả</th>
-            ${(summaryData.months || []).map(m => `<th style="background:#0f4c81;color:#fff;">${m}</th>`).join("")}
-            <th style="width:58px;background:#0f4c81;color:#fff;">Tổng năm</th>
-          </tr>
-        </thead>
-        <tbody>
-          ${grpRowsHtml}
-          <tr style="background:#f1f5f9;font-weight:700;color:#0f4c81;">
-            <td style="text-align:center;">TỔNG</td>
-            <td style="text-align:left;">Tổng cộng (Lít)</td>
-            ${charts.monthTotals.map(v => `<td style="text-align:right;">${v > 0 ? frFmt(v) : ""}</td>`).join("")}
-            <td style="text-align:right;">${frFmt(charts.grandTotal)}</td>
-          </tr>
-        </tbody>
-      </table>`;
+      win.document.open();
+      win.document.write(`<!DOCTYPE html><html lang="vi"><head><meta charset="UTF-8">
+        <title>Báo cáo Nhiên liệu HHIT T${FR_DATA.monthNum}-${FR_DATA.year}</title>
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+        <style>
+          @page { size: A4 landscape; margin: 8mm; }
+          * { box-sizing: border-box; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+          body { font-family: 'Be Vietnam Pro', 'Segoe UI', Roboto, Arial, sans-serif; margin: 0; color: #0f172a; }
+          .page-break { page-break-before: always; break-before: page; }
+          .hdr { display:flex; align-items:center; justify-content:center; gap:18px; border-bottom:2px solid #1A1951; padding-bottom:6px; margin-bottom:8px; }
+          .co-name { font-size:15px; font-weight:800; color:#1A1951; letter-spacing:0.2px; }
+          .co-addr { font-size:9.5px; color:#475569; margin-top:2px; }
+          .title { text-align:center; margin:6px 0 8px; }
+          .title h2 { margin:0; font-size:14px; font-weight:800; }
+          .title div { font-size:11px; font-weight:700; color:#334155; }
+          .kpi-lbl { font-size:9px; font-weight:700; color:#334155; margin:4px 0 3px; text-transform:uppercase; }
+          .kpi-row { display:flex; gap:8px; margin-bottom:6px; }
+          table { width:100%; border-collapse:collapse; font-size:7.2px; margin-top:6px; table-layout: fixed; }
+          th, td { border:1px solid #cbd5e1; padding:2.2px 2.5px; }
+          th { background:#e9eef6; text-align:center; font-weight:700; }
+          .wt-col { text-align:center; font-size:6.8px; line-height:1.25; white-space:normal; word-break:break-word; }
+        </style>
+      </head><body>
+        ${headerHtml("BÁO CÁO XUẤT NHẬP NHIÊN LIỆU", `THÁNG ${FR_DATA.monthNum}-${FR_DATA.year}`)}
+        ${kpiHtml}
+        <table>
+          <thead>
+            <tr>
+              <th style="width:22px;">STT</th>
+              <th style="width:74px;">Phương tiện</th>
+              <th style="width:54px;">${FR_DATA.woHeader || "WT"}</th>
+              <th style="width:36px;">Tổng</th>
+              ${thDays}
+              <th style="width:58px;">Thành tiền</th>
+            </tr>
+            <tr>
+              <td colspan="3" style="background:#f1f5f9;font-weight:700;">Tổng</td>
+              <td style="text-align:right;font-weight:700;color:#0f4c81;background:#f1f5f9;">${totalDaySum > 0 ? frFmt(totalDaySum) : ""}</td>
+              ${tdTotals}
+              <td style="text-align:right;font-weight:700;color:#0f4c81;background:#f1f5f9;">${totalCostAJ > 0 ? frFmtMoney(totalCostAJ) : ""}</td>
+            </tr>
+          </thead>
+          <tbody>${rowsHtml}</tbody>
+        </table>
+        ${consPageHtml}
+        ${dashPageHtml}
+        <script>
+          document.fonts.ready.then(() => { setTimeout(() => { window.print(); }, 350); });
+        <\/script>
+      </body></html>`);
+      win.document.close();
+    } catch (err) {
+      alert("Lỗi khi xuất PDF: " + err.message);
+    } finally {
+      if (frMeta) frMeta.textContent = oldFrText;
+      if (consMeta) consMeta.textContent = oldConsText;
+    }
   }
-
-  const win = window.open("", "_blank");
-  win.document.write(`<!DOCTYPE html><html lang="vi"><head><meta charset="UTF-8">
-    <title>Báo cáo Nhiên liệu HHIT T${FR_DATA.monthNum}-${FR_DATA.year}</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <style>
-      @page { size: A4 landscape; margin: 8mm; }
-      * { box-sizing: border-box; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
-      body { font-family: 'Be Vietnam Pro', 'Segoe UI', Roboto, Arial, sans-serif; margin: 0; color: #0f172a; }
-      .page-break { page-break-before: always; break-before: page; }
-      .hdr { display:flex; align-items:center; justify-content:center; gap:18px; border-bottom:2px solid #1A1951; padding-bottom:6px; margin-bottom:8px; }
-      .co-name { font-size:15px; font-weight:800; color:#1A1951; letter-spacing:0.2px; }
-      .co-addr { font-size:9.5px; color:#475569; margin-top:2px; }
-      .title { text-align:center; margin:6px 0 8px; }
-      .title h2 { margin:0; font-size:14px; font-weight:800; }
-      .title div { font-size:11px; font-weight:700; color:#334155; }
-      .kpi-lbl { font-size:9px; font-weight:700; color:#334155; margin:4px 0 3px; text-transform:uppercase; }
-      .kpi-row { display:flex; gap:8px; margin-bottom:6px; }
-      table { width:100%; border-collapse:collapse; font-size:7.2px; margin-top:6px; table-layout: fixed; }
-      th, td { border:1px solid #cbd5e1; padding:2.2px 2.5px; }
-      th { background:#e9eef6; text-align:center; font-weight:700; }
-      .wt-col { text-align:center; font-size:6.8px; line-height:1.25; white-space:normal; word-break:break-word; }
-    </style>
-  </head><body>
-    ${headerHtml("BÁO CÁO XUẤT NHẬP NHIÊN LIỆU", `THÁNG ${FR_DATA.monthNum}-${FR_DATA.year}`)}
-    ${kpiHtml}
-    <table>
-      <thead>
-        <tr>
-          <th style="width:22px;">STT</th>
-          <th style="width:74px;">Phương tiện</th>
-          <th style="width:54px;">${FR_DATA.woHeader || "WT"}</th>
-          <th style="width:36px;">Tổng</th>
-          ${thDays}
-          <th style="width:58px;">Thành tiền</th>
-        </tr>
-        <tr>
-          <td colspan="3" style="background:#f1f5f9;font-weight:700;">Tổng</td>
-          <td style="text-align:right;font-weight:700;color:#0f4c81;background:#f1f5f9;">${totalDaySum > 0 ? frFmt(totalDaySum) : ""}</td>
-          ${tdTotals}
-          <td style="text-align:right;font-weight:700;color:#0f4c81;background:#f1f5f9;">${totalCostAJ > 0 ? frFmtMoney(totalCostAJ) : ""}</td>
-        </tr>
-      </thead>
-      <tbody>${rowsHtml}</tbody>
-    </table>
-    ${consPageHtml}
-    ${dashPageHtml}
-    <script>
-      document.fonts.ready.then(() => { setTimeout(() => { window.print(); }, 350); });
-    <\/script>
-  </body></html>`);
-  win.document.close();
-}
 
   // ===== TAB 1: ĐIỀU KHIỂN & LẬP PHIẾU =====
   const ACTION_PROGRESS_STEPS = {
@@ -2648,19 +2698,6 @@ async function exportCombinedReportPDF() {
     await loadAvailableYears();
     callApi("status", {}, true);
     applyRoleAccess();
-  });
-
-  window.addEventListener("message", (event) => {
-    if (event.source !== window || !event.data || event.data.type !== "HHIT_IFS_SYNC_RESULT") return;
-    stopLiveProgress();
-    setAllButtonsDisabled(false);
-    const res = event.data.result;
-    if (res && res.success) {
-      appendLog("✅ " + (res.message || "Đồng bộ Inv_Trans hoàn tất!"), "ok");
-      callApi("status", {}, true);
-    } else {
-      appendLog("❌ Lỗi đồng bộ IFS (Inv_Trans): " + (res?.message || "Hãy mở/tải lại tab IFS Cloud trên trình duyệt rồi thử lại."), "err");
-    }
   });
 
   async function ifsApi(action) {
