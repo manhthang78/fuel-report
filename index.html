@@ -2242,7 +2242,7 @@
       const totalDaySum = totals.reduce((a, v) => a + (Number(v) || 0), 0);
       const totalCostAJ = Number(FR_DATA.totalCostAJ) || (FR_DATA.rows || []).reduce((a, r) => a + (Number(r.costAJ) || 0), 0);
       const rSum = ws1.getRow(16);
-      rSum.values = ["", "Tổng", "", totalDaySum || "", ...totals.slice(0, daysCount).map(v => Number(v) || ""), totalCostAJ || ""];
+      rSum.values = ["", "", "", totalDaySum || "", ...totals.slice(0, daysCount).map(v => Number(v) || ""), totalCostAJ || ""];
       rSum.eachCell((cell, colNumber) => {
         cell.font = { name: "Arial", size: 9, bold: true, color: { argb: "FF0F4C81" } };
         cell.fill = { type: "pattern", pattern: "solid", fgColor: { argb: "FFF1F5F9" } };
@@ -2628,7 +2628,7 @@
               <th style="width:58px;">Thành tiền</th>
             </tr>
             <tr>
-              <td colspan="3" style="background:#f1f5f9;font-weight:700;">Tổng</td>
+              <td colspan="3" style="background:#f1f5f9;font-weight:700;"></td>
               <td style="text-align:right;font-weight:700;color:#0f4c81;background:#f1f5f9;">${totalDaySum > 0 ? frFmt(totalDaySum) : ""}</td>
               ${tdTotals}
               <td style="text-align:right;font-weight:700;color:#0f4c81;background:#f1f5f9;">${totalCostAJ > 0 ? frFmtMoney(totalCostAJ) : ""}</td>
