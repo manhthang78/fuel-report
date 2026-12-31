@@ -718,9 +718,8 @@
         </div>
         <div class="fr-kpi-card">
           <div class="fr-kpi-label">Tồn cuối tháng</div>
-          <div class="fr-kpi-val" id="frGenClose">-</div>
-          <div class="fr-kpi-sub" id="frGenCloseCost"></div>
-          <div class="fr-kpi-sub" id="frGenCloseHours"></div>
+          <div class="fr-kpi-val" id="frKpiClose">-</div>
+          <div class="fr-kpi-sub" id="frKpiCloseCost"></div>
         </div>
       </div>
       <div class="fr-kpi-title">Máy phát điện</div>
@@ -744,6 +743,7 @@
           <div class="fr-kpi-label">Tồn cuối tháng</div>
           <div class="fr-kpi-val" id="frGenClose">-</div>
           <div class="fr-kpi-sub" id="frGenCloseCost"></div>
+          <div class="fr-kpi-sub" id="frGenCloseHours"></div>
         </div>
       </div>
     </div>
@@ -1243,7 +1243,7 @@
       if (genHoursEl) {
         if (genCloseLiters > 0) {
           const estHours = genCloseLiters / 500;
-          genHoursEl.textContent = `~${estHours.toLocaleString("vi-VN", { maximumFractionDigits: 1 })} giờ`;
+          genHoursEl.textContent = `Ước tính: ~${estHours.toLocaleString("vi-VN", { maximumFractionDigits: 1 })} giờ`;
           genHoursEl.style.color = estHours < 20 ? "#dc2626" : "#0f766e";
         } else {
           genHoursEl.textContent = "";
