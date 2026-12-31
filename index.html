@@ -1237,12 +1237,12 @@
       [["Open", "openCost"], ["Import", "importCost"], ["Export", "exportCost"], ["Close", "closeCost"]]
         .forEach(([id, k]) => setTxt(`frGen${id}Cost`, gen[k] ? frFmtMoney(gen[k]) + " đ" : ""));
 
-      // Ước tính số giờ hoạt động còn lại của Máy phát điện (500 L/giờ)
+      // Ước tính số giờ hoạt động còn lại của Máy phát điện (600 L/giờ)
       const genCloseLiters = Number(gen.closeStock) || 0;
       const genHoursEl = document.getElementById("frGenCloseHours");
       if (genHoursEl) {
         if (genCloseLiters > 0) {
-          const estHours = genCloseLiters / 500;
+          const estHours = genCloseLiters / 600;
           genHoursEl.textContent = `Ước tính: ~${estHours.toLocaleString("vi-VN", { maximumFractionDigits: 1 })} giờ`;
           genHoursEl.style.color = estHours < 20 ? "#dc2626" : "#0f766e";
         } else {
