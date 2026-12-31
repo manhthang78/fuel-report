@@ -2171,13 +2171,14 @@
         const c1 = ws.getCell(1, 5);
         c1.value = "CÔNG TY CẢNG CONTAINER QUỐC TẾ HATECO HẢI PHÒNG";
         c1.font = { name: "Arial", size: 13, bold: true, color: { argb: "FF1A1951" } };
-        c1.alignment = { vertical: "middle", horizontal: "left" };
+        c1.alignment = { vertical: "bottom", horizontal: "left" };
+        c1.border = { bottom: { style: "medium", color: { argb: "FFE82228" } } };
 
         ws.mergeCells(2, 5, 2, totalCols);
         const c2 = ws.getCell(2, 5);
         c2.value = "Bến số 5, số 6 khu bến cảng Lạch Huyện, thị trấn Cát Hải, huyện Cát Hải, TP. Hải Phòng, Việt Nam";
-        c2.font = { name: "Arial", size: 9.5, italic: true, color: { argb: "FF475569" } };
-        c2.alignment = { vertical: "middle", horizontal: "left" };
+        c2.font = { name: "Arial", size: 9.5, color: { argb: "FF1A1951" } };
+        c2.alignment = { vertical: "top", horizontal: "left" };
 
         ws.mergeCells(4, 1, 4, totalCols);
         const c4 = ws.getCell(4, 1);
@@ -2497,6 +2498,7 @@
           <div class="hdr-logo">${HHIT_LOGO_SVG}</div>
           <div class="hdr-text">
             <div class="co-name">CÔNG TY CẢNG CONTAINER QUỐC TẾ HATECO HẢI PHÒNG</div>
+            <div class="co-line"></div>
             <div class="co-addr">Bến số 5, số 6 khu bến cảng Lạch Huyện, thị trấn Cát Hải, huyện Cát Hải, TP. Hải Phòng, Việt Nam</div>
           </div>
         </div>
@@ -2645,11 +2647,12 @@
           @page { size: A4 landscape; margin: 7mm 5mm; }
           body { font-family: 'Be Vietnam Pro', 'Segoe UI', Roboto, Arial, sans-serif; margin: 0; color: #0f172a; }
           .page-break { page-break-before: always; break-before: page; }
-          .hdr { display:flex; align-items:center; justify-content:center; gap:14px; border-bottom:1px solid #cbd5e1; padding-bottom:5px; margin-bottom:7px; }
-          .hdr-logo svg { width: 145px; height: auto; display: block; }
-          .hdr-text { text-align: center; }
-          .co-name { font-size:12.5px; font-weight:700; color:#1A1951; letter-spacing:0.2px; }
-          .co-addr { font-size:8.5px; color:#475569; margin-top:2px; }
+          .hdr { display:flex; align-items:center; justify-content:center; gap:14px; border-bottom:1px solid #cbd5e1; padding-bottom:6px; margin-bottom:7px; }
+          .hdr-logo svg { width: 165px; height: auto; display: block; }
+          .hdr-text { display:inline-flex; flex-direction:column; align-items:stretch; }
+          .co-name { font-size:13.5px; font-weight:700; color:#1A1951; letter-spacing:0.15px; white-space:nowrap; line-height:1.15; }
+          .co-line { height:1.8px; background:#E82228; width:100%; margin:2.5px 0 3px 0; }
+          .co-addr { font-size:8.5px; color:#1A1951; white-space:nowrap; text-align:justify; text-align-last:justify; width:100%; line-height:1.15; }
           .title { text-align:center; margin:5px 0 6px; }
           .title h2 { margin:0; font-size:11.5px; font-weight:700; }
           .title div { font-size:9.5px; font-weight:600; color:#334155; }
